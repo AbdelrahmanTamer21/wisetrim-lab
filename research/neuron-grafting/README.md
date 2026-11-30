@@ -84,8 +84,8 @@ The scripts read these; none is tracked, so a rerun starts by rebuilding them wh
 - No far-wording set is unopened. The 708 and 192 CLINC messages were scored in every development round, so the
   +W gain (2.2 and 2.8 points; 1.6 and 2.1 on the 672 messages whose text is not a wording) is a dev-split figure.
   A new far-wording set, opened once, is what would confirm it.
-- The 275 wordings (`data/airline_wordings.jsonl`, tracked) are described in the paper as "written for this work".
-  The records call them hand-written and do not say by whom or with what; settle that before submission.
+- The 275 wordings (`data/airline_wordings.jsonl`, tracked) were written by the author together with a language
+  model, as the paper says. Which wordings came from which, and which examples informed them, was not recorded.
 - The Cascade refits for the half-B look are not bit-exact with the paper's rows (dev within 0.5 points,
   Cascade-Bal far wording 78.9 against 80.5); the cause was not found. The paper's Cascade rows are the original
   runs and its Test B cells are marked as refits.
