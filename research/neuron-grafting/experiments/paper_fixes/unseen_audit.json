@@ -1,0 +1,200 @@
+{
+  "UNSEEN test.jsonl (500)": {
+    "Untouched OneJev": {
+      "acc": 0.516,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.868,
+      "lost": 0.01,
+      "changed": 0.386
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.882,
+      "lost": 0.006,
+      "changed": 0.394
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.912,
+      "lost": 0.006,
+      "changed": 0.424
+    }
+  },
+  "ADVERSARIAL test_shuf (500)": {
+    "Untouched OneJev": {
+      "acc": 0.506,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.87,
+      "lost": 0.012,
+      "changed": 0.406
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.882,
+      "lost": 0.002,
+      "changed": 0.396
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.906,
+      "lost": 0.006,
+      "changed": 0.428
+    }
+  },
+  "ADVERSARIAL test_nohist (500)": {
+    "Untouched OneJev": {
+      "acc": 0.664,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.792,
+      "lost": 0.004,
+      "changed": 0.152
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.798,
+      "lost": 0.008,
+      "changed": 0.162
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.848,
+      "lost": 0.01,
+      "changed": 0.22
+    }
+  },
+  "SEALED novel_seal CLINC (all)": {
+    "Untouched OneJev": {
+      "acc": 0.8906,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.8542,
+      "lost": 0.0417,
+      "changed": 0.0521
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.8646,
+      "lost": 0.026,
+      "changed": 0.0312
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.8438,
+      "lost": 0.0573,
+      "changed": 0.0833
+    }
+  },
+  "SYNTHETIC Airline 11-cls (55)": {
+    "Untouched OneJev": {
+      "acc": 0.9091,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.8909,
+      "lost": 0.0364,
+      "changed": 0.0545
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.9091,
+      "lost": 0.0182,
+      "changed": 0.0364
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.9273,
+      "lost": 0.0182,
+      "changed": 0.0727
+    }
+  },
+  "TRAP Travel-Adjacent (20)": {
+    "Untouched OneJev": {
+      "acc": 0.95,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.95,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.95,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.95,
+      "lost": 0.0,
+      "changed": 0.0
+    }
+  },
+  "SEALED ret0 fastfood (all)": {
+    "Untouched OneJev": {
+      "acc": 0.6519,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.6519,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.6519,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.6519,
+      "lost": 0.0,
+      "changed": 0.0
+    }
+  },
+  "SEALED ret1 finance (all)": {
+    "Untouched OneJev": {
+      "acc": 0.566,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.5786,
+      "lost": 0.0,
+      "changed": 0.0314
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.566,
+      "lost": 0.0,
+      "changed": 0.0189
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.5723,
+      "lost": 0.0,
+      "changed": 0.0126
+    }
+  },
+  "DIFF DATASET clinc_fin (300)": {
+    "Untouched OneJev": {
+      "acc": 0.98,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Opus 1-Block (h119)": {
+      "acc": 0.98,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Cascade Safe (th=2.0 d=1.08)": {
+      "acc": 0.98,
+      "lost": 0.0,
+      "changed": 0.0
+    },
+    "Cascade Bal  (th=0.8 d=1.35)": {
+      "acc": 0.98,
+      "lost": 0.0,
+      "changed": 0.0
+    }
+  }
+}

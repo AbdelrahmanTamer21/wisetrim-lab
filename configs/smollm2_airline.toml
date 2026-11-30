@@ -1,0 +1,62 @@
+# Second architecture smoke: SmolLM2-360M-Instruct (Llama family, tied embeddings, own chat template), public rows.
+# Rows: python examples/multidogo.py <parquet_dir> airline data/airline_small.jsonl (and fastfood for retention).
+# Run with WISETRIM_LEDGER=runs/smol/ledger.jsonl so the check does not spend the real ledger.
+run_root = "runs/smol"
+
+[task]
+id = "multidogo-airline"
+state_format = "A: {history}\nB: {utterance}"
+
+[data]
+rows = "data/airline_small.jsonl"
+split = { train = 0.7, dev = 0.1, test = 0.2 }
+seed = 0
+
+[model]
+path = "HuggingFaceTB/SmolLM2-360M-Instruct"
+revision = "a10cc1512eabd3dde888204e902eca88bddb4951"
+layers = "auto"
+chat_template = "own"
+dtype = "bfloat16"
+
+[fit]
+C = [0.0003, 0.001, 0.003, 0.01, 0.03]
+alpha = [0.0, 0.25, 0.5, 0.75, 0.85, 0.9, 0.95, 1.0]
+min_class_n = 5
+tol_macro = 0.01
+tol_class = 0.05
+
+[controls]
+e5 = true
+
+[endpoint]
+margin = 0.0
+power_min = 0
+
+[augment]
+history_free = false
+
+[retention]
+rows = ["data/fastfood.jsonl"]
+n = 40
+margin = 0.01
+
+# WiSE halfway back toward the base checkpoint the instruct model came from (same architecture and vocabulary).
+[[candidate]]
+name = "wise-base-0.5"
+edit = "wisetrim_lab.edits:task_arith"
+args = { donor = "HuggingFaceTB/SmolLM2-360M", revision = "f8027fd0eaeea54caa13c31d31b9fdc459c38b49", t = 0.5 }
+
+[[contract]]
+name = "basic"
+kind = "short_answer"
+rows = "examples/contracts/basic_short_answers.jsonl"
+margin = 0.05
+max_new_tokens = 8
+
+[search]
+edit = "wisetrim_lab.edits:task_arith"
+args = { donor = "HuggingFaceTB/SmolLM2-360M", revision = "f8027fd0eaeea54caa13c31d31b9fdc459c38b49" }
+grid = { t = [0.25, 0.5], lines = [1.0, 0.3] }
+splits = 20
+kl_rows = 20

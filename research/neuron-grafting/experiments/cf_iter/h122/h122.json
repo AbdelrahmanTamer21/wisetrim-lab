@@ -1,0 +1,120 @@
+{
+ "seconds": {
+  "test, half A": 746,
+  "sealed far set": 59,
+  "all": 815
+ },
+ "test, half A": {
+  "rows": 2180,
+  "conversations": 257,
+  "untouched": {
+   "acc": 0.5142,
+   "calibration error": 0.1133
+  },
+  "graft, seed 0": {
+   "acc": 0.8601,
+   "calibration error": 0.1141,
+   "against untouched, points [95%, by conversation]": [
+    34.6,
+    32.7,
+    36.4
+   ],
+   "answers changed": 0.3858,
+   "right to wrong": 0.0142,
+   "wrong to right": 0.3601
+  },
+  "graft, seed 1": {
+   "acc": 0.8564,
+   "calibration error": 0.124,
+   "against untouched, points [95%, by conversation]": [
+    34.2,
+    32.4,
+    36.1
+   ],
+   "answers changed": 0.3784,
+   "right to wrong": 0.0124,
+   "wrong to right": 0.3546
+  },
+  "graft, seed 2": {
+   "acc": 0.8564,
+   "calibration error": 0.1137,
+   "against untouched, points [95%, by conversation]": [
+    34.2,
+    32.5,
+    36.1
+   ],
+   "answers changed": 0.3706,
+   "right to wrong": 0.0101,
+   "wrong to right": 0.3523
+  },
+  "same neurons erased": {
+   "acc": 0.5147,
+   "calibration error": 0.1123,
+   "against untouched, points [95%, by conversation]": [
+    0.0,
+    -0.1,
+    0.2
+   ],
+   "answers changed": 0.0028,
+   "right to wrong": 0.0005,
+   "wrong to right": 0.0009
+  }
+ },
+ "sealed far set": {
+  "rows": 192,
+  "conversations": 192,
+  "untouched": {
+   "acc": 0.8906,
+   "calibration error": 0.1207
+  },
+  "graft, seed 0": {
+   "acc": 0.849,
+   "calibration error": 0.0647,
+   "against untouched, points [95%, by conversation]": [
+    -4.2,
+    -7.8,
+    -1.0
+   ],
+   "answers changed": 0.0573,
+   "right to wrong": 0.0469,
+   "wrong to right": 0.0052
+  },
+  "graft, seed 1": {
+   "acc": 0.8438,
+   "calibration error": 0.0658,
+   "against untouched, points [95%, by conversation]": [
+    -4.7,
+    -8.3,
+    -1.6
+   ],
+   "answers changed": 0.0833,
+   "right to wrong": 0.0521,
+   "wrong to right": 0.0052
+  },
+  "graft, seed 2": {
+   "acc": 0.8542,
+   "calibration error": 0.0575,
+   "against untouched, points [95%, by conversation]": [
+    -3.6,
+    -6.8,
+    -1.0
+   ],
+   "answers changed": 0.0625,
+   "right to wrong": 0.0365,
+   "wrong to right": 0.0
+  },
+  "same neurons erased": {
+   "acc": 0.8906,
+   "calibration error": 0.1203,
+   "against untouched, points [95%, by conversation]": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "answers changed": 0.0,
+   "right to wrong": 0.0,
+   "wrong to right": 0.0
+  }
+ },
+ "peak GB": 3.7
+}

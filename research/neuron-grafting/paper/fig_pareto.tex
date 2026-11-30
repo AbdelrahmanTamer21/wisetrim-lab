@@ -1,0 +1,91 @@
+% 2D Pareto plot with clean zoomed inset for the crowded upper-right frontier.
+\begin{tikzpicture}
+\begin{axis}[
+  name=main,
+  width=0.96\textwidth,
+  height=64mm,
+  xlabel={MultiDoGO test accuracy, half A, 2{,}180 rows (\%)},
+  ylabel={OOD CLINC150 accuracy, 708 rows (\%)},
+  xmin=46, xmax=96,
+  ymin=42, ymax=96,
+  xtick={50,60,70,80,90},
+  ytick={50,60,70,80,90},
+  grid=major,
+  grid style={black!10},
+  tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\footnotesize},
+  axis lines=left,
+  clip=false
+]
+  % Empirical equal-10k Pareto frontier
+
+  % Highlight zoom box in upper right
+  \draw[graft!55, dashed, line width=0.55pt, rounded corners=1pt] (axis cs:84.8,81.6) rectangle (axis cs:91.8,91.6);
+
+  % Untouched
+  \addplot[only marks, mark=square*, mark size=2.4pt, color=quiet] coordinates {(51.5,89.8)};
+  \node[font=\sffamily\scriptsize, anchor=north, text=quiet, align=center] at (axis cs:52.2,87.2) {Untouched\\[-1pt](51.5, 89.8)};
+
+  % Standard Merged LoRA (r=14)
+  \addplot[only marks, mark=square, mark size=2.6pt, line width=0.85pt, color=write] coordinates {(90.3,72.7)};
+  \draw[->, >=Latex, write!70, line width=0.45pt] (axis cs:86.2,63.2) -- (axis cs:90.0,71.8);
+  \node[font=\sffamily\scriptsize, anchor=north, text=write, align=center] at (axis cs:84.8,63.0) {Merged LoRA $r\!=\!14$\\[-1pt](90.3, 72.7)};
+
+  % Bag of words (10k)
+  \addplot[only marks, mark=diamond*, mark size=2.7pt, color=write] coordinates {(90.0,46.5)};
+  \node[font=\sffamily\scriptsize, anchor=east, xshift=-5pt, text=write] at (axis cs:90.0,46.5) {BoW 10k (90.0, 46.5)};
+  \addplot[only marks, mark=diamond*, mark size=2.7pt, color=write] coordinates {(90.5,79.2)};
+  \node[font=\sffamily\scriptsize, anchor=west, xshift=4pt, text=write] at (axis cs:90.5,79.2) {BoW +W};
+
+  % Cluster points (shown cleanly in inset)
+  \addplot[only marks, mark=square*, mark size=2.3pt, color=black!75] coordinates {(90.1,86.7) (90.4,87.0)};
+  \addplot[only marks, mark=*, mark size=2.2pt, color=graft!55] coordinates {(85.8,87.3)};
+  \addplot[only marks, mark=*, mark size=2.2pt, color=graft!55] coordinates {(88.0,83.8)};
+  \addplot[only marks, mark=*, mark size=2.7pt, color=graft] coordinates {(88.0,86.1)};
+  \addplot[only marks, mark=star, mark size=3.3pt, line width=0.7pt, color=graft] coordinates {(89.1,85.7)};
+  \addplot[only marks, mark=star, mark size=3.3pt, line width=0.7pt, color=graft] coordinates {(89.1,88.5)};
+  \addplot[only marks, mark=square*, mark size=2.3pt, color=black!75] coordinates {(89.9,90.4)};
+  \addplot[only marks, mark=triangle*, mark size=2.3pt, color=quiet!90] coordinates {(89.7,83.3)};
+\end{axis}
+
+% Zoomed inset placed inside empty middle-left region of main plot
+\begin{axis}[
+  at={($(main.south west)+(12mm,10mm)$)},
+  width=58mm,
+  height=34mm,
+  xmin=84.8, xmax=91.6,
+  ymin=81.6, ymax=91.6,
+  xtick={85,87,89,91},
+  ytick={83,86,89},
+  tick label style={font=\sffamily\tiny},
+  grid=major,
+  grid style={black!8},
+  axis background/.style={fill=white},
+  axis line style={graft!65, line width=0.6pt},
+  title={\sffamily\tiny\bfseries Zoom: 85--91\% Test},
+  title style={yshift=-4pt, text=graft!90}
+]
+
+  \addplot[only marks, mark=star, mark size=3.5pt, line width=0.7pt, color=graft] coordinates {(89.1,88.5)};
+  \node[font=\sffamily\tiny\bfseries, anchor=east, text=graft] at (axis cs:88.9,88.6) {Distill b13 +W};
+  \addplot[only marks, mark=square*, mark size=2.3pt, color=black!75] coordinates {(89.9,90.4)};
+  \node[font=\sffamily\tiny\bfseries, anchor=east, text=black!85] at (axis cs:89.7,90.4) {Ret.-LoRA +W};
+
+  \addplot[only marks, mark=square*, mark size=2.3pt, color=black!75] coordinates {(90.1,86.7) (90.4,87.0)};
+  \node[font=\sffamily\tiny\bfseries, anchor=south, text=black!85] at (axis cs:90.3,87.2) {Ret.-LoRA};
+
+  \addplot[only marks, mark=*, mark size=2.2pt, color=graft!55] coordinates {(85.8,87.3)};
+  \node[font=\sffamily\tiny, anchor=north, text=graft!85] at (axis cs:85.8,86.9) {MSE b12};
+  \addplot[only marks, mark=*, mark size=2.2pt, color=graft!55] coordinates {(88.0,83.8)};
+  \node[font=\sffamily\tiny, anchor=north, text=graft!85] at (axis cs:88.0,83.4) {MSE b13};
+
+  \addplot[only marks, mark=*, mark size=2.8pt, color=graft] coordinates {(88.0,86.1)};
+  \node[font=\sffamily\tiny\bfseries, anchor=north east, text=graft] at (axis cs:88.2,85.9) {Distill b12};
+
+  \addplot[only marks, mark=star, mark size=3.5pt, line width=0.7pt, color=graft] coordinates {(89.1,85.7)};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, text=graft] at (axis cs:89.4,85.4) {Distill b13};
+
+  \addplot[only marks, mark=triangle*, mark size=2.4pt, color=quiet!90] coordinates {(89.7,83.3)};
+  \node[font=\sffamily\tiny, anchor=north, text=quiet] at (axis cs:90.1,83.0) {Side-head};
+\end{axis}
+\end{tikzpicture}

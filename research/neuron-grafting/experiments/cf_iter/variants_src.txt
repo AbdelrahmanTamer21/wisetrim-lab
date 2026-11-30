@@ -1,0 +1,18 @@
+DESCS = {"human": HUMAN,
+         "a": {"bookflight": "The customer asks to book or buy a flight.", "changeseatassignment": "The customer asks to change the seat they were given.",
+               "closinggreeting": "The customer ends the conversation.", "confirmation": "The customer says yes or confirms what was said.",
+               "contentonly": "The customer only supplies information that was asked for.", "getboardingpass": "The customer asks to receive their boarding pass.",
+               "getseatinfo": "The customer asks about their current seat.", "openinggreeting": "The customer opens the conversation with a greeting.",
+               "outofdomain": "The message is about something else entirely.", "rejection": "The customer says no or turns the offer down.",
+               "thankyou": "The customer expresses thanks."},
+         "b": {"bookflight": "new booking", "changeseatassignment": "seat change request", "closinggreeting": "bye", "confirmation": "yes / correct",
+               "contentonly": "details only", "getboardingpass": "boarding pass request", "getseatinfo": "seat question", "openinggreeting": "hi / hello",
+               "outofdomain": "unrelated topic", "rejection": "no / decline", "thankyou": "thanks"},
+         "c": {"bookflight": "wants to reserve a ticket for a trip", "changeseatassignment": "would like to sit somewhere else on the plane",
+               "closinggreeting": "farewell at the end of the chat", "confirmation": "affirms the agent's statement",
+               "contentonly": "answers the agent's question with data such as a name, date or number", "getboardingpass": "needs the document required to board",
+               "getseatinfo": "wants to know where they are seated", "openinggreeting": "a salutation at the start of the chat",
+               "outofdomain": "not an airline matter", "rejection": "refuses or disagrees", "thankyou": "shows gratitude"}}
+MORE = ["What is the customer trying to do in their last message?", "Choose the label that fits the most recent utterance.", "Intent of the last turn?",
+        "Read the dialogue and decide which intent the final utterance expresses.", "Label the current utterance with one intent.",
+        "Which of these intents applies to the customer's last line?"]

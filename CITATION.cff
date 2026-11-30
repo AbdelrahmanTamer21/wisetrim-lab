@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper below."
+title: "WiseTrim Lab"
+type: software
+authors:
+  - family-names: Tamer
+    given-names: Abdelrahman
+license: MIT
+repository-code: "https://github.com/AbdelrahmanTamer21/wisetrim-lab"
+preferred-citation:
+  type: unpublished
+  title: "Grafting Reversible Classification Skills into Dormant Neurons of Compact Language Models"
+  authors:
+    - family-names: Tamer
+      given-names: Abdelrahman
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/AbdelrahmanTamer21/wisetrim-lab"

@@ -1,0 +1,56 @@
+# Run 3's setup on the WiseTrim export weights instead of public OneJev (H68): is the export a better base for the airline layer?
+# Rows: python examples/multidogo.py <parquet_dir> airline data/airline.jsonl
+run_root = "runs"
+
+[task]
+id = "multidogo-airline"
+state_format = "A: {history}\nB: {utterance}"
+clean = true  # NFKC, invisible characters, look-alike letters, repeated spans (data.clean, H50)
+
+[data]
+rows = "data/airline.jsonl"
+split = { train = 0.7, dev = 0.1, test = 0.2 }
+seed = 0
+
+[model]
+path = "../wisetrim-decision-0.8b/model"  # the WiseTrim export: a sibling checkout, local weights
+layers = [8, 12, 16, 20]
+dtype = "bfloat16"
+
+[fit]
+C = [0.0003, 0.001, 0.003, 0.01, 0.03]
+alpha = [0.0, 0.25, 0.5, 0.75, 0.85, 0.9, 0.95, 1.0]
+# a number b fuses layer and control; three weights [probe, control, model] keep the model's own reading in the mix
+fuse = [0.25, 0.5, 0.75, [0.2, 0.6, 0.2], [0.2, 0.5, 0.3], [0.3, 0.5, 0.2], [0.4, 0.4, 0.2]]
+far_tie = 0.02  # far accuracies within 2 points are a tie on a few hundred rows; dev accuracy then decides
+min_class_n = 30
+tol_macro = 0.01
+tol_class = 0.05
+
+[controls]
+e5 = true
+
+[endpoint]
+margin = 0.0
+
+[augment]
+history_free = false
+
+[retention]
+# Other tasks. The code layer must never activate on them (isolation, all rows); a weight edit must not damage the
+# untouched model's answers there (n rows sampled per file, non-inferiority margin on accuracy).
+rows = ["data/fastfood.jsonl", "data/finance.jsonl"]
+n = 300
+margin = 0.01
+
+[novel]
+# Never-seen wordings written by other people (CLINC150, six shared intents): python examples/clinc.py data/airline.jsonl data/clinc_airline.jsonl
+# novel_dev may steer the served-method choice; novel_seal is opened once, at test.
+rows = "data/clinc_airline.jsonl"
+dev_fraction = 0.8
+seed = 0
+
+[extra]
+# 25 varied wordings per intent, written for H34 (python examples/wordings.py <wordings.json> data/airline.jsonl data/airline_wordings.jsonl)
+rows = ["data/airline_wordings.jsonl"]
+copies = 4

@@ -1,0 +1,22 @@
+% Clean framed Algorithm 1 box for the Scale-Normalized Two-Block Residual Cascade.
+\begin{figure}[htbp]
+\centering
+\fboxsep=6pt
+\fboxrule=0.5pt
+\refstepcounter{alg}\label{alg:cascade}%
+\noindent\fbox{\begin{minipage}{0.96\linewidth}
+\small
+\textbf{Algorithm \thealg: Scale-Normalized Residual Cascade ($b \!\to\! b\!+\!1$)}\\[-4pt]
+\rule{\linewidth}{0.4pt}\\[-2pt]
+\footnotesize
+\textbf{Input:} Frozen model, block $b$, cached $(X_b, y)$, stay-silent $X_{\text{neg}}$, full-rank block $b\!+\!1$ inputs $X_{\text{seen}}^{(b+1)}$ ($m\!>\!d$), held prompts $H$, $(\theta, \alpha)$.\\
+\textbf{Output:} Reversible edits on $2(K\!+\!1)$ dormant neurons in block $b$ and $128$ dormant neurons in block $b\!+\!1$ ($152$--$168$ total, $0.045$--$0.076\%$ of weights).
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\leftmargin}{1.2em}
+  \item \textbf{Steering targets:} Optimize class vectors $D_{b+1} \in \mathbb{R}^{K \times d}$ at block $b\!+\!1$ (20--30 rows/class, norm-capped at $0.6\,\mathbb{E}[\|h_{b+1}\|_2]$).
+  \item \textbf{Bottom-SVD basis \& transfer:} Eigendecompose $(X_{\text{seen}}^{(b+1)})^\top X_{\text{seen}}^{(b+1)}$ and set $E \in \mathbb{R}^{(K+1)\times d}$ to its $K\!+\!1$ smallest-eigenvalue eigenvectors. Perturb $H$ along $\delta e_j$ ($\delta\!=\!0.25\,s_{b+1}$) at block $b$ to measure $M \in \mathbb{R}^{(K+1)\times(K+1)}$ with columns $E\,\mathbb{E}[\Delta x_{b+1}]/\delta$.
+  \item \textbf{Stage 1 (Block $b$, $2K\!+\!2$ neurons):} On $X_b/s_b$, fit virtual bias $w_{\text{bias}}$, zero-intercept gate $w_g$ ($C_g\!=\!0.2$), and $\ell_2$ class probe $W$ (zero-intercept $C\!=\!0.02$, or standardized affine probe $A\,\mathrm{diag}(\sigma)^{-1}(x_b-\mu)+\beta$ folded via Eq.~\eqref{eq:fold} as $W \leftarrow W_{\text{eff}}$ at zero extra neurons), rescaling weights by $1/s_b$ for raw $x_b$. Compile paired $\Delta\mathrm{SiLU}$ SwiGLU units emitting Eq.~\eqref{eq:cascade_enc}.
+  \item \textbf{Stage 2 (Block $b\!+\!1$, $128$ neurons):} Stack task scratch vectors $\mathbf{s}(x_b)$ and $30\text{k}$ synthetic Gaussian vectors row-wise in $S$, map $Z = S M^\top$ with $[0.8, 1.2]$ jitter, normalize by $z_{\text{sig}}\!=\!\mathrm{RMS}(Z_{\text{tr}})$, fit 128 subspace-constrained units by MSE + $80\times$ scale-aware noise silence ($\sigma_{\text{lo}}, \sigma_{\text{hi}}$ calibrated to $z_{\text{emp}}$ and $z_{\text{sig}}$) to approximate Eq.~\eqref{eq:cascade_dec}, and map native weights via $G_{b+1}\!=\!z_{\text{sig}}^{-1} G_z E$, $U_{b+1}\!=\!z_{\text{sig}}^{-1} U_z E$.
+  \item \textbf{Reversible paste:} Overwrite lowest-energy dormant slots in blocks $b, b\!+\!1$; archive original slices for bit-exact undo.
+\end{enumerate}
+\end{minipage}}
+\end{figure}

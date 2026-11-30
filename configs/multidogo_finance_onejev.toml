@@ -1,0 +1,65 @@
+# Fresh task for H35: MultiDoGO finance on the public OneJev1.6-0.8B checkpoint.
+# Rows: python examples/multidogo.py <parquet_dir> finance data/finance.jsonl
+run_root = "runs"
+
+[task]
+id = "multidogo-finance"
+state_format = "A: {history}\nB: {utterance}"
+
+[data]
+rows = "data/finance.jsonl"
+split = { train = 0.7, dev = 0.1, test = 0.2 }
+seed = 0
+
+[model]
+path = "OmniJev/OneJev1.6-0.8B"
+revision = "c89933c277629b707895bff752c61d2b0664c85e"
+layers = [8, 12, 16, 20]
+dtype = "bfloat16"
+
+[fit]
+C = [0.0003, 0.001, 0.003, 0.01, 0.03]
+alpha = [0.0, 0.25, 0.5, 0.75, 0.85, 0.9, 0.95, 1.0]
+min_class_n = 30
+tol_macro = 0.01
+tol_class = 0.05
+
+[controls]
+e5 = true
+
+# H35's pre-registered endpoints (V2_PROGRAM.md). Both sealed sets were opened once on 2026-11-07 under the pre-build
+# code (P1 PASS, P2 FAIL); any run of this config now is exploratory.
+[[endpoint]]
+method = "defer"
+vs = "layer"
+rows = "novel_seal_far"
+margin = 0.0
+
+[[endpoint]]
+method = "defer"
+vs = "layer"
+rows = "test"
+margin = -0.01   # non-inferiority by 1 point: the CI lower bound must be above -0.01
+
+[augment]
+history_free = false
+
+[retention]
+# Other tasks. The code layer must never activate on them (isolation, all rows); a weight edit must not damage the
+# untouched model's answers there (n rows sampled per file, non-inferiority margin on accuracy).
+rows = ["data/airline.jsonl", "data/fastfood.jsonl"]
+n = 300
+margin = 0.02
+
+[novel]
+# Never-seen wordings written by other people (CLINC150, ten intents shared by exact name): python examples/clinc.py data/finance.jsonl data/clinc_finance.jsonl
+# novel_dev may steer the served-method choice; novel_seal is opened once, at test.
+rows = "data/clinc_finance.jsonl"
+dev_fraction = 0.8
+seed = 0
+
+# A weight edit scored by the same protocol (descriptive in H35): WiSE merge halfway toward Qwen3.5-0.8B.
+[[candidate]]
+name = "wise-0.5"
+edit = "examples/edits/wise.py:apply"
+args = { donor = "Qwen/Qwen3.5-0.8B", donor_revision = "2fc06364715b967f1860aea9cf38778875588b17", t = 0.5 }

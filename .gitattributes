@@ -1,0 +1,4 @@
+# measurement output, not code: the record behind the paper tables. A plain diff shows these as binary, so a changed
+# number in one does not show: `git diff --text` does.
+research/**/*.json -diff
+research/**/*.log -diff

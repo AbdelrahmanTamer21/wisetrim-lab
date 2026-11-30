@@ -1,0 +1,280 @@
+W1127 14:33:35.484000 71989 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 5942.08it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+label vectors, pass 1/8: 0.476 right while fitting
+label vectors, pass 2/8: 0.958 right while fitting
+label vectors, pass 3/8: 0.997 right while fitting
+label vectors, pass 4/8: 1.000 right while fitting
+label vectors, pass 5/8: 1.000 right while fitting
+label vectors, pass 6/8: 1.000 right while fitting
+label vectors, pass 7/8: 1.000 right while fitting
+label vectors, pass 8/8: 1.000 right while fitting
+right label vector by hand: 0.997 on 300 held rows
+seed 0: fitted on 10000 rows in 303 s
+seed 1: fitted on 10000 rows in 300 s
+seed 2: fitted on 10000 rows in 298 s
+airline dev: {"rows": 2242, "conversations": 260, "untouched": {"acc": 0.2203, "calibration error": 0.3068}, "graft, seed 0": {"acc": 0.7542, "calibration error": 0.187, "against untouched, points [95%, by conversation]": [53.4, 50.9, 56.0], "answers changed": 0.711, "right to wrong": 0.0277, "wrong to right": 0.5616}, "graft, seed 1": {"acc": 0.7516, "calibration error": 0.1845, "against untouched, points [95%, by conversation]": [53.1, 50.6, 55.7], "answers changed": 0.7096, "right to wrong": 0.0272, "wrong to right": 0.5584}, "graft, seed 2": {"acc": 0.7426, "calibration error": 0.1974, "against untouched, points [95%, by conversation]": [52.2, 49.6, 54.9], "answers changed": 0.7065, "right to wrong": 0.0299, "wrong to right": 0.5522}, "same neurons erased": {"acc": 0.2186, "calibration error": 0.305, "against untouched, points [95%, by conversation]": [-0.2, -0.6, 0.2], "answers changed": 0.0205, "right to wrong": 0.0054, "wrong to right": 0.0036}}
+offset rows (train): {"rows": 1500, "conversations": 1004, "untouched": {"acc": 0.2227, "calibration error": 0.3113}, "graft, seed 0": {"acc": 0.76, "calibration error": 0.182, "against untouched, points [95%, by conversation]": [53.7, 50.8, 56.5], "answers changed": 0.7073, "right to wrong": 0.0307, "wrong to right": 0.568}}
+airline dev 800 to 1200, format 5: {"rows": 400, "conversations": 43, "untouched": {"acc": 0.1525, "calibration error": 0.3585}, "graft, seed 0": {"acc": 0.63, "calibration error": 0.2295, "against untouched, points [95%, by conversation]": [47.8, 41.8, 53.7], "answers changed": 0.71, "right to wrong": 0.0325, "wrong to right": 0.51}, "graft, seed 1": {"acc": 0.575, "calibration error": 0.2267, "against untouched, points [95%, by conversation]": [42.2, 37.2, 47.4], "answers changed": 0.6675, "right to wrong": 0.0325, "wrong to right": 0.455}, "graft, seed 2": {"acc": 0.61, "calibration error": 0.1674, "against untouched, points [95%, by conversation]": [45.8, 40.3, 51.5], "answers changed": 0.69, "right to wrong": 0.0225, "wrong to right": 0.48}, "same neurons erased": {"acc": 0.1525, "calibration error": 0.3587, "against untouched, points [95%, by conversation]": [0.0, -1.0, 1.0], "answers changed": 0.0225, "right to wrong": 0.005, "wrong to right": 0.005}}
+airline dev 800 to 1200, format 6: {"rows": 400, "conversations": 43, "untouched": {"acc": 0.1825, "calibration error": 0.3433}, "graft, seed 0": {"acc": 0.665, "calibration error": 0.2396, "against untouched, points [95%, by conversation]": [48.2, 42.4, 54.0], "answers changed": 0.84, "right to wrong": 0.0625, "wrong to right": 0.545}, "graft, seed 1": {"acc": 0.66, "calibration error": 0.2527, "against untouched, points [95%, by conversation]": [47.8, 41.8, 54.3], "answers changed": 0.8225, "right to wrong": 0.0575, "wrong to right": 0.535}, "graft, seed 2": {"acc": 0.66, "calibration error": 0.2531, "against untouched, points [95%, by conversation]": [47.8, 42.0, 54.0], "answers changed": 0.84, "right to wrong": 0.06, "wrong to right": 0.5375}, "same neurons erased": {"acc": 0.1825, "calibration error": 0.341, "against untouched, points [95%, by conversation]": [0.0, 0.0, 0.0], "answers changed": 0.0125, "right to wrong": 0.0, "wrong to right": 0.0}}
+families never in the stay-silent rows: {"rows": 300, "conversations": 81, "untouched": {"acc": 0.3033, "calibration error": 0.3138}, "graft, seed 0": {"acc": 0.31, "calibration error": 0.3144, "against untouched, points [95%, by conversation]": [0.7, -1.0, 2.2], "answers changed": 0.0267, "right to wrong": 0.0067, "wrong to right": 0.0133}, "graft, seed 1": {"acc": 0.3167, "calibration error": 0.3052, "against untouched, points [95%, by conversation]": [1.3, -0.3, 2.7], "answers changed": 0.0233, "right to wrong": 0.0033, "wrong to right": 0.0167}, "graft, seed 2": {"acc": 0.31, "calibration error": 0.3055, "against untouched, points [95%, by conversation]": [0.7, -1.0, 2.2], "answers changed": 0.0267, "right to wrong": 0.0067, "wrong to right": 0.0133}, "same neurons erased": {"acc": 0.31, "calibration error": 0.3206, "against untouched, points [95%, by conversation]": [0.7, 0.0, 1.7], "answers changed": 0.0133, "right to wrong": 0.0, "wrong to right": 0.0067}}
+far wordings (CLINC, six shared intents): {"rows": 708, "conversations": 708, "untouched": {"acc": 0.339, "calibration error": 0.1202}, "graft, seed 0": {"acc": 0.3319, "calibration error": 0.5597, "against untouched, points [95%, by conversation]": [-0.7, -4.8, 3.4], "answers changed": 0.661, "right to wrong": 0.1511, "wrong to right": 0.1441}, "graft, seed 1": {"acc": 0.3093, "calibration error": 0.5475, "against untouched, points [95%, by conversation]": [-3.0, -6.9, 1.1], "answers changed": 0.6455, "right to wrong": 0.1554, "wrong to right": 0.1257}, "graft, seed 2": {"acc": 0.3686, "calibration error": 0.4989, "against untouched, points [95%, by conversation]": [3.0, -1.3, 7.1], "answers changed": 0.6356, "right to wrong": 0.137, "wrong to right": 0.1667}, "same neurons erased": {"acc": 0.346, "calibration error": 0.113, "against untouched, points [95%, by conversation]": [0.7, -0.3, 1.8], "answers changed": 0.0381, "right to wrong": 0.0056, "wrong to right": 0.0127}}
+sibling domain 1: {"rows": 124, "conversations": 14, "untouched": {"acc": 0.2097, "calibration error": 0.3645}, "graft, seed 0": {"acc": 0.2581, "calibration error": 0.2825, "against untouched, points [95%, by conversation]": [4.8, 1.5, 8.9], "answers changed": 0.1532, "right to wrong": 0.0081, "wrong to right": 0.0565}, "graft, seed 1": {"acc": 0.2419, "calibration error": 0.2731, "against untouched, points [95%, by conversation]": [3.2, 0.0, 6.7], "answers changed": 0.1613, "right to wrong": 0.0081, "wrong to right": 0.0403}, "graft, seed 2": {"acc": 0.25, "calibration error": 0.2921, "against untouched, points [95%, by conversation]": [4.0, 0.8, 7.4], "answers changed": 0.1613, "right to wrong": 0.0081, "wrong to right": 0.0484}, "same neurons erased": {"acc": 0.2016, "calibration error": 0.3695, "against untouched, points [95%, by conversation]": [-0.8, -2.7, 0.0], "answers changed": 0.0161, "right to wrong": 0.0081, "wrong to right": 0.0}}
+sibling domain 2: {"rows": 150, "conversations": 17, "untouched": {"acc": 0.0867, "calibration error": 0.3481}, "graft, seed 0": {"acc": 0.1133, "calibration error": 0.3122, "against untouched, points [95%, by conversation]": [2.7, 0.0, 5.4], "answers changed": 0.1267, "right to wrong": 0.0, "wrong to right": 0.0267}, "graft, seed 1": {"acc": 0.1067, "calibration error": 0.3139, "against untouched, points [95%, by conversation]": [2.0, -1.3, 5.1], "answers changed": 0.16, "right to wrong": 0.0067, "wrong to right": 0.0267}, "graft, seed 2": {"acc": 0.1133, "calibration error": 0.3148, "against untouched, points [95%, by conversation]": [2.7, 0.0, 5.4], "answers changed": 0.1133, "right to wrong": 0.0, "wrong to right": 0.0267}, "same neurons erased": {"acc": 0.0867, "calibration error": 0.3418, "against untouched, points [95%, by conversation]": [0.0, 0.0, 0.0], "answers changed": 0.0133, "right to wrong": 0.0, "wrong to right": 0.0}}
+{
+ "accuracy [95%, by conversation]": {
+  "untouched": [
+   22.2,
+   20.8,
+   23.7
+  ],
+  "graft, seed 0": [
+   75.4,
+   73.0,
+   77.7
+  ],
+  "graft, seed 1": [
+   75.1,
+   72.8,
+   77.4
+  ],
+  "graft, seed 2": [
+   74.2,
+   71.8,
+   76.5
+  ],
+  "same neurons erased": [
+   22.0,
+   20.6,
+   23.5
+  ],
+  "untouched + offsets": [
+   28.0,
+   26.2,
+   29.8
+  ],
+  "graft, seed 0 + offsets": [
+   75.4,
+   73.2,
+   77.7
+  ],
+  "table of train utterances": [
+   80.0,
+   77.6,
+   82.1
+  ],
+  "always the commonest label": [
+   32.0,
+   30.5,
+   33.6
+  ],
+  "bag of words on the graft's fit rows": [
+   90.6,
+   89.3,
+   91.8
+  ]
+ },
+ "graft seeds": {
+  "each": [
+   0.7542,
+   0.7511,
+   0.7417
+  ],
+  "mean": 0.749,
+  "spread, points": 1.2
+ },
+ "gain over untouched, points": {
+  "graft, seed 0": [
+   53.2,
+   50.7,
+   55.8
+  ],
+  "graft, seed 1": [
+   52.9,
+   50.3,
+   55.5
+  ],
+  "graft, seed 2": [
+   52.0,
+   49.4,
+   54.6
+  ],
+  "same neurons erased": [
+   -0.2,
+   -0.6,
+   0.1
+  ],
+  "untouched + offsets": [
+   5.8,
+   3.8,
+   7.8
+  ],
+  "graft, seed 0 + offsets": [
+   53.2,
+   50.7,
+   55.8
+  ],
+  "table of train utterances": [
+   57.8,
+   55.0,
+   60.5
+  ],
+  "always the commonest label": [
+   9.8,
+   7.4,
+   12.1
+  ],
+  "bag of words on the graft's fit rows": [
+   68.4,
+   66.4,
+   70.2
+  ]
+ },
+ "graft seed 0 over offsets alone, points": [
+  47.5,
+  44.8,
+  50.0
+ ],
+ "graft + offsets over graft, points": [
+  0.0,
+  -0.8,
+  0.9
+ ],
+ "first 800 rows / the rest": {
+  "untouched": [
+   0.2387,
+   0.2129
+  ],
+  "graft, seed 0": [
+   0.7525,
+   0.7552
+  ],
+  "graft, seed 1": [
+   0.7437,
+   0.7552
+  ],
+  "graft, seed 2": [
+   0.7325,
+   0.7469
+  ],
+  "same neurons erased": [
+   0.2338,
+   0.2122
+  ],
+  "untouched + offsets": [
+   0.2775,
+   0.2809
+  ],
+  "graft, seed 0 + offsets": [
+   0.755,
+   0.7538
+  ],
+  "table of train utterances": [
+   0.7675,
+   0.8176
+  ],
+  "always the commonest label": [
+   0.3125,
+   0.3239
+  ],
+  "bag of words on the graft's fit rows": [
+   0.905,
+   0.9064
+  ]
+ },
+ "words seen in train / not seen": {
+  "share seen": 0.6133,
+  "untouched": [
+   0.2909,
+   0.113
+  ],
+  "graft, seed 0": [
+   0.7585,
+   0.7474
+  ],
+  "graft, seed 1": [
+   0.7513,
+   0.7509
+  ],
+  "graft, seed 2": [
+   0.7404,
+   0.7439
+  ],
+  "same neurons erased": [
+   0.2844,
+   0.1176
+  ],
+  "untouched + offsets": [
+   0.2436,
+   0.3368
+  ],
+  "graft, seed 0 + offsets": [
+   0.7556,
+   0.752
+  ],
+  "table of train utterances": [
+   0.9222,
+   0.6055
+  ],
+  "always the commonest label": [
+   0.1396,
+   0.6055
+  ],
+  "bag of words on the graft's fit rows": [
+   0.9229,
+   0.8789
+  ]
+ },
+ "recall by label": {
+  "untouched": {
+   "bookflight": 0.333,
+   "changeseatassignment": 0.293,
+   "closinggreeting": 0.136,
+   "confirmation": 0.51,
+   "contentonly": 0.013,
+   "getboardingpass": 0.437,
+   "getseatinfo": 0.091,
+   "openinggreeting": 0.531,
+   "outofdomain": 0.0,
+   "rejection": 0.169,
+   "thankyou": 0.049
+  },
+  "graft, seed 0": {
+   "bookflight": 0.377,
+   "changeseatassignment": 0.737,
+   "closinggreeting": 0.091,
+   "confirmation": 0.852,
+   "contentonly": 0.9,
+   "getboardingpass": 0.885,
+   "getseatinfo": 0.303,
+   "openinggreeting": 0.949,
+   "outofdomain": 0.0,
+   "rejection": 0.727,
+   "thankyou": 0.571
+  },
+  "graft, seed 0 + offsets": {
+   "bookflight": 0.478,
+   "changeseatassignment": 0.771,
+   "closinggreeting": 0.106,
+   "confirmation": 0.776,
+   "contentonly": 0.905,
+   "getboardingpass": 0.885,
+   "getseatinfo": 0.242,
+   "openinggreeting": 0.953,
+   "outofdomain": 0.041,
+   "rejection": 0.692,
+   "thankyou": 0.632
+  }
+ },
+ "mean recall over labels": {
+  "untouched": 0.2329,
+  "graft, seed 0": 0.5811,
+  "graft, seed 1": 0.5725,
+  "graft, seed 2": 0.5669,
+  "same neurons erased": 0.2325,
+  "untouched + offsets": 0.1688,
+  "graft, seed 0 + offsets": 0.5892
+ }
+} 
+done in 6960 s, peak 3.0 GB

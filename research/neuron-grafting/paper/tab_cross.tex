@@ -1,0 +1,31 @@
+% Public checkpoints and the Finance task (main text).
+\setlength{\tabcolsep}{4.8pt}\begin{tabular}{@{}lcccc@{}}
+\toprule
+Setting \& Method (equal data; grafts 3-seed) & Test & OOD & Unseen (r2w) & Dev ECE \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(a) Public \textnormal{\texttt{Qwen/Qwen3.5-0.8B}} (24L; 10k)}} \\
+Untouched base model & 22.8 & 35.0 & 0.0\% (0.0\%) & 0.307 \\
+1-block MSE (b12, 64n) & 76.6 & \textbf{34.9} & \textbf{1.1\%} (0.7\%) & 0.194 \\
+\textbf{Distill-Graft (b12, 64n)} & \textbf{80.9} & 33.7 & 1.2\% (\textbf{0.6\%}) & \textbf{0.173} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(b) Non-Qwen: \textnormal{\texttt{Llama-3.2-1B-Instruct}} (16L, 1.24B; raw PPL 11.73; 5k)}} \\
+Untouched instruct model & 8.2 & 12.4 & 0.0\% (0.0\%) & 0.687 \\
+Bag of words (5k fit) & 89.8 & 46.2 & -- & -- \\
+Merged LoRA (b8, $r\!=\!13$, 399k, s0; PPL 11.71) & \textbf{87.6} & \textbf{69.9} & 61.7\% (27.3\%) & \textbf{0.045} \\
+Ret.-LoRA (b8, $r\!=\!13$, 399k, s0; PPL 11.77) & 86.2 & 40.8 & 15.7\% (\textbf{0.3\%}) & 0.050 \\
+1-block MSE (b8, 64n) & 16.5 & 13.5 & 3.6\% (1.7\%) & 0.524 \\
+\textbf{Distill-Graft (b8, 64n; PPL 11.75)} & 76.7 & 29.8 & \textbf{2.0\%} (1.6\%) & 0.146 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(c) 2$\times$ scale: \textnormal{\texttt{Qwen/Qwen2.5-1.5B-Instruct}} (28L, 1.54B; raw PPL 8.14; 5k)}} \\
+Untouched instruct model & 17.6 & 49.3 & 0.0\% (0.0\%) & 0.665 \\
+Bag of words (5k fit) & 89.8 & 46.2 & -- & -- \\
+1-block MSE (b14, 64n) & 71.0 & 48.9 & 7.9\% (4.4\%) & \textbf{0.112} \\
+\textbf{Distill-Graft (b14, 64n; PPL 8.26)} & \textbf{72.8} & \textbf{50.4} & \textbf{5.1\% (1.4\%)} & 0.121 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(d) Cross-task: Decision-0.8B MultiDoGO Finance (19 cls, 5k)}} \\
+Untouched model & 49.9 & 95.5 & 0.0\% (0.0\%) & 0.093 \\
+Bag of words (5k fit) & 90.0 & 46.7 & -- & -- \\
+1-block MSE (b12, 64n) & 83.6 & 92.8 & 1.8\% (0.7\%) & 0.142 \\
+\textbf{Distill-Graft (b12, 64n)} & \textbf{85.1} & \textbf{94.7} & \textbf{1.1\% (0.7\%)} & \textbf{0.131} \\
+\bottomrule
+\end{tabular}

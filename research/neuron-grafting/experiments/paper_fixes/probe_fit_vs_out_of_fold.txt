@@ -1,0 +1,31 @@
+public Qwen3.5-0.8B, block 13 (qwen35_10k_bundle.pt) {
+ "rows": 10000,
+ "classes": 11,
+ "in_sample_acc": 0.9461,
+ "relabelled_rows": 539,
+ "target_top_prob_mean": 0.969054102897644,
+ "share_top_prob_over_0.99": 0.7928000092506409,
+ "share_top_prob_under_0.9": 0.09350000321865082,
+ "out_of_fold_acc": 0.8475,
+ "folds": "stratified by label (no conversation ids in this file)",
+ "target_norm_mean_sd": [
+  1.0485494136810303,
+  0.09874039143323898
+ ]
+}
+h113 ids found among the run's training rows: 10000 of 10000
+Decision-0.8B, block 12 (h113_table.pt) {
+ "rows": 10000,
+ "classes": 11,
+ "in_sample_acc": 0.9687,
+ "relabelled_rows": 313,
+ "target_top_prob_mean": 0.9842097759246826,
+ "share_top_prob_over_0.99": 0.8851000070571899,
+ "share_top_prob_under_0.9": 0.049800001084804535,
+ "out_of_fold_acc": 0.9024,
+ "folds": "by conversation",
+ "target_norm_mean_sd": [
+  1.8021577596664429,
+  0.04046010598540306
+ ]
+}

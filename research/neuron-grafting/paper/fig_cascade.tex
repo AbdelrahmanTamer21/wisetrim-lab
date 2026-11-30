@@ -1,0 +1,40 @@
+% Readable two-block Residual Cascade schematic (consistent terminology + notation).
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Latex[length=1.7mm]},
+  stage/.style={draw=graft, fill=graft!8, rounded corners=2.5pt, align=center, inner sep=4.5pt, minimum height=21mm},
+  chan/.style={draw=write, fill=write!10, rounded corners=2.5pt, align=center, inner sep=4pt, minimum height=17mm},
+  pill/.style={draw=quiet!70, fill=quiet!8, rounded corners=2pt, align=center, inner sep=3pt}]
+
+  \node[pill, minimum width=15mm] (x) at (0,0) {\textbf{Block $b$}\\input $x_b$};
+
+  \node[stage, minimum width=39mm, right=4.5mm of x] (enc) {%
+    \textbf{Stage 1: Encoder ($b$)}\\[2pt]
+    $2(K\!+\!1)$ dormant units\\
+    Linear probe $W x_b$, gate $w_g^\top x_b$\\
+    $\Delta\mathrm{SiLU}$ + virtual bias $w_{\text{bias}}$%
+  };
+
+  \node[chan, minimum width=31mm, right=7.5mm of enc] (sub) {%
+    \textbf{Scratch subspace $E$}\\[2pt]
+    Bottom-$(K\!+\!1)$ SVD\\
+    of $X_{\text{seen}}^\top X_{\text{seen}}$\\
+    Transfer $M$%
+  };
+
+  \node[stage, minimum width=40mm, right=9.5mm of sub] (dec) {%
+    \textbf{Stage 2: Decoder ($b\!+\!1$)}\\[2pt]
+    128 dormant units (MSE + silence)\\
+    Capped $\alpha\tilde{\phi}\,D_{b+1}^\top\mathrm{softmax}(W x_b/\tau)$\\
+    \textcolor{write}{\textbf{Scratch cancel}} $-E^\top \mathbf{s}$%
+  };
+
+  \node[pill, minimum width=17mm, right=11mm of dec] (out) {\textbf{$b\!+\!2\dots L$}\\Suppressed\\scratch};
+
+  \draw[->, black!70, line width=0.8pt] (x) -- (enc);
+  \draw[->, write, line width=0.85pt] (enc) -- node[above, font=\sffamily\scriptsize, text=write] {$+\Delta h_b$} (sub);
+  \draw[->, write, line width=0.85pt] (sub) -- node[above, font=\sffamily\scriptsize, text=write] {$z\!\approx\!M\mathbf{s}$} (dec);
+  \draw[->, graft, line width=0.85pt] (dec) -- node[above, font=\sffamily\scriptsize, text=graft] {$+\Delta h_{b+1}$} (out);
+
+  \node[font=\sffamily\scriptsize, text=quiet, below=1.8mm of enc] {24--40 dormant slots};
+  \node[font=\sffamily\scriptsize, text=write, below=1.8mm of sub] {full-rank ($m > d$)};
+  \node[font=\sffamily\scriptsize, text=quiet, below=1.8mm of dec] {152--168 total (0.045--0.076\%)};
+\end{tikzpicture}

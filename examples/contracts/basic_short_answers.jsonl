@@ -1,0 +1,80 @@
+{"id": "add0", "group_id": "add0", "prompt": "What is 26 + 28? Reply with the number only.", "answer": "54"}
+{"id": "add1", "group_id": "add1", "prompt": "What is 4 + 18? Reply with the number only.", "answer": "22"}
+{"id": "add2", "group_id": "add2", "prompt": "What is 34 + 33? Reply with the number only.", "answer": "67"}
+{"id": "add3", "group_id": "add3", "prompt": "What is 27 + 21? Reply with the number only.", "answer": "48"}
+{"id": "add4", "group_id": "add4", "prompt": "What is 32 + 24? Reply with the number only.", "answer": "56"}
+{"id": "add5", "group_id": "add5", "prompt": "What is 39 + 15? Reply with the number only.", "answer": "54"}
+{"id": "add6", "group_id": "add6", "prompt": "What is 34 + 10? Reply with the number only.", "answer": "44"}
+{"id": "add7", "group_id": "add7", "prompt": "What is 20 + 10? Reply with the number only.", "answer": "30"}
+{"id": "add8", "group_id": "add8", "prompt": "What is 8 + 41? Reply with the number only.", "answer": "49"}
+{"id": "add9", "group_id": "add9", "prompt": "What is 18 + 36? Reply with the number only.", "answer": "54"}
+{"id": "add10", "group_id": "add10", "prompt": "What is 47 + 40? Reply with the number only.", "answer": "87"}
+{"id": "add11", "group_id": "add11", "prompt": "What is 11 + 21? Reply with the number only.", "answer": "32"}
+{"id": "add12", "group_id": "add12", "prompt": "What is 8 + 48? Reply with the number only.", "answer": "56"}
+{"id": "add13", "group_id": "add13", "prompt": "What is 6 + 45? Reply with the number only.", "answer": "51"}
+{"id": "add14", "group_id": "add14", "prompt": "What is 23 + 32? Reply with the number only.", "answer": "55"}
+{"id": "add15", "group_id": "add15", "prompt": "What is 37 + 8? Reply with the number only.", "answer": "45"}
+{"id": "add16", "group_id": "add16", "prompt": "What is 24 + 29? Reply with the number only.", "answer": "53"}
+{"id": "add17", "group_id": "add17", "prompt": "What is 22 + 41? Reply with the number only.", "answer": "63"}
+{"id": "add18", "group_id": "add18", "prompt": "What is 42 + 15? Reply with the number only.", "answer": "57"}
+{"id": "add19", "group_id": "add19", "prompt": "What is 37 + 32? Reply with the number only.", "answer": "69"}
+{"id": "add20", "group_id": "add20", "prompt": "What is 30 + 35? Reply with the number only.", "answer": "65"}
+{"id": "add21", "group_id": "add21", "prompt": "What is 18 + 5? Reply with the number only.", "answer": "23"}
+{"id": "add22", "group_id": "add22", "prompt": "What is 37 + 2? Reply with the number only.", "answer": "39"}
+{"id": "add23", "group_id": "add23", "prompt": "What is 7 + 48? Reply with the number only.", "answer": "55"}
+{"id": "add24", "group_id": "add24", "prompt": "What is 27 + 47? Reply with the number only.", "answer": "74"}
+{"id": "add25", "group_id": "add25", "prompt": "What is 44 + 42? Reply with the number only.", "answer": "86"}
+{"id": "add26", "group_id": "add26", "prompt": "What is 2 + 41? Reply with the number only.", "answer": "43"}
+{"id": "add27", "group_id": "add27", "prompt": "What is 33 + 23? Reply with the number only.", "answer": "56"}
+{"id": "add28", "group_id": "add28", "prompt": "What is 17 + 48? Reply with the number only.", "answer": "65"}
+{"id": "add29", "group_id": "add29", "prompt": "What is 22 + 47? Reply with the number only.", "answer": "69"}
+{"id": "add30", "group_id": "add30", "prompt": "What is 6 + 14? Reply with the number only.", "answer": "20"}
+{"id": "add31", "group_id": "add31", "prompt": "What is 38 + 16? Reply with the number only.", "answer": "54"}
+{"id": "add32", "group_id": "add32", "prompt": "What is 17 + 11? Reply with the number only.", "answer": "28"}
+{"id": "add33", "group_id": "add33", "prompt": "What is 36 + 30? Reply with the number only.", "answer": "66"}
+{"id": "add34", "group_id": "add34", "prompt": "What is 7 + 7? Reply with the number only.", "answer": "14"}
+{"id": "add35", "group_id": "add35", "prompt": "What is 22 + 34? Reply with the number only.", "answer": "56"}
+{"id": "add36", "group_id": "add36", "prompt": "What is 33 + 8? Reply with the number only.", "answer": "41"}
+{"id": "add37", "group_id": "add37", "prompt": "What is 21 + 37? Reply with the number only.", "answer": "58"}
+{"id": "add38", "group_id": "add38", "prompt": "What is 20 + 47? Reply with the number only.", "answer": "67"}
+{"id": "add39", "group_id": "add39", "prompt": "What is 9 + 37? Reply with the number only.", "answer": "46"}
+{"id": "cap0", "group_id": "cap0", "prompt": "What is the capital of France? Reply with the city name only.", "answer": "Paris"}
+{"id": "cap1", "group_id": "cap1", "prompt": "What is the capital of Japan? Reply with the city name only.", "answer": "Tokyo"}
+{"id": "cap2", "group_id": "cap2", "prompt": "What is the capital of Italy? Reply with the city name only.", "answer": "Rome"}
+{"id": "cap3", "group_id": "cap3", "prompt": "What is the capital of Spain? Reply with the city name only.", "answer": "Madrid"}
+{"id": "cap4", "group_id": "cap4", "prompt": "What is the capital of Germany? Reply with the city name only.", "answer": "Berlin"}
+{"id": "cap5", "group_id": "cap5", "prompt": "What is the capital of Egypt? Reply with the city name only.", "answer": "Cairo"}
+{"id": "cap6", "group_id": "cap6", "prompt": "What is the capital of Canada? Reply with the city name only.", "answer": "Ottawa"}
+{"id": "cap7", "group_id": "cap7", "prompt": "What is the capital of Kenya? Reply with the city name only.", "answer": "Nairobi"}
+{"id": "cap8", "group_id": "cap8", "prompt": "What is the capital of Peru? Reply with the city name only.", "answer": "Lima"}
+{"id": "cap9", "group_id": "cap9", "prompt": "What is the capital of Norway? Reply with the city name only.", "answer": "Oslo"}
+{"id": "cap10", "group_id": "cap10", "prompt": "What is the capital of Greece? Reply with the city name only.", "answer": "Athens"}
+{"id": "cap11", "group_id": "cap11", "prompt": "What is the capital of Portugal? Reply with the city name only.", "answer": "Lisbon"}
+{"id": "cap12", "group_id": "cap12", "prompt": "What is the capital of Poland? Reply with the city name only.", "answer": "Warsaw"}
+{"id": "cap13", "group_id": "cap13", "prompt": "What is the capital of Austria? Reply with the city name only.", "answer": "Vienna"}
+{"id": "cap14", "group_id": "cap14", "prompt": "What is the capital of Ireland? Reply with the city name only.", "answer": "Dublin"}
+{"id": "cap15", "group_id": "cap15", "prompt": "What is the capital of Sweden? Reply with the city name only.", "answer": "Stockholm"}
+{"id": "cap16", "group_id": "cap16", "prompt": "What is the capital of Finland? Reply with the city name only.", "answer": "Helsinki"}
+{"id": "cap17", "group_id": "cap17", "prompt": "What is the capital of Hungary? Reply with the city name only.", "answer": "Budapest"}
+{"id": "cap18", "group_id": "cap18", "prompt": "What is the capital of Thailand? Reply with the city name only.", "answer": "Bangkok"}
+{"id": "cap19", "group_id": "cap19", "prompt": "What is the capital of Argentina? Reply with the city name only.", "answer": "Buenos Aires"}
+{"id": "cap20", "group_id": "cap20", "prompt": "What is the capital of Chile? Reply with the city name only.", "answer": "Santiago"}
+{"id": "cap21", "group_id": "cap21", "prompt": "What is the capital of Cuba? Reply with the city name only.", "answer": "Havana"}
+{"id": "cap22", "group_id": "cap22", "prompt": "What is the capital of Russia? Reply with the city name only.", "answer": "Moscow"}
+{"id": "cap23", "group_id": "cap23", "prompt": "What is the capital of China? Reply with the city name only.", "answer": "Beijing"}
+{"id": "cap24", "group_id": "cap24", "prompt": "What is the capital of India? Reply with the city name only.", "answer": "New Delhi"}
+{"id": "cap25", "group_id": "cap25", "prompt": "What is the capital of Mexico? Reply with the city name only.", "answer": "Mexico City"}
+{"id": "cap26", "group_id": "cap26", "prompt": "What is the capital of Turkey? Reply with the city name only.", "answer": "Ankara"}
+{"id": "cap27", "group_id": "cap27", "prompt": "What is the capital of Belgium? Reply with the city name only.", "answer": "Brussels"}
+{"id": "cap28", "group_id": "cap28", "prompt": "What is the capital of Denmark? Reply with the city name only.", "answer": "Copenhagen"}
+{"id": "cap29", "group_id": "cap29", "prompt": "What is the capital of Morocco? Reply with the city name only.", "answer": "Rabat"}
+{"id": "cap30", "group_id": "cap30", "prompt": "What is the capital of Vietnam? Reply with the city name only.", "answer": "Hanoi"}
+{"id": "cap31", "group_id": "cap31", "prompt": "What is the capital of Iran? Reply with the city name only.", "answer": "Tehran"}
+{"id": "cap32", "group_id": "cap32", "prompt": "What is the capital of Iraq? Reply with the city name only.", "answer": "Baghdad"}
+{"id": "cap33", "group_id": "cap33", "prompt": "What is the capital of Colombia? Reply with the city name only.", "answer": "Bogota"}
+{"id": "cap34", "group_id": "cap34", "prompt": "What is the capital of Ukraine? Reply with the city name only.", "answer": "Kyiv"}
+{"id": "cap35", "group_id": "cap35", "prompt": "What is the capital of Nepal? Reply with the city name only.", "answer": "Kathmandu"}
+{"id": "cap36", "group_id": "cap36", "prompt": "What is the capital of Ghana? Reply with the city name only.", "answer": "Accra"}
+{"id": "cap37", "group_id": "cap37", "prompt": "What is the capital of Philippines? Reply with the city name only.", "answer": "Manila"}
+{"id": "cap38", "group_id": "cap38", "prompt": "What is the capital of Indonesia? Reply with the city name only.", "answer": "Jakarta"}
+{"id": "cap39", "group_id": "cap39", "prompt": "What is the capital of Australia? Reply with the city name only.", "answer": "Canberra"}

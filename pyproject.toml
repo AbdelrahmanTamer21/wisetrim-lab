@@ -1,0 +1,45 @@
+[project]
+name = "wisetrim-lab"
+version = "0.1.0"
+description = "Model- and dataset-agnostic workbench for reversible neuron grafting, residual cascades, anti-overfitting discovery, and inference optimization on small language models"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Abdelrahman Tamer"}]
+requires-python = ">=3.11"
+keywords = ["llm", "weight-editing", "neuron-grafting", "interpretability", "inference-optimization", "apple-silicon"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy", "scikit-learn", "torch", "transformers>=5.0", "huggingface_hub", "pandas", "jinja2", "scipy"]  # scipy: research/ scripts only
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+examples = ["datasets", "pyarrow"]  # examples/clinc.py and examples/multidogo.py
+
+[project.urls]
+Homepage = "https://github.com/AbdelrahmanTamer21/wisetrim-lab"
+Repository = "https://github.com/AbdelrahmanTamer21/wisetrim-lab"
+
+[project.scripts]
+wisetrim-lab = "wisetrim_lab.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]  # research/ holds copied packages with their own tests/
+
+[build-system]
+requires = ["setuptools>=77"]  # the SPDX license string and license-files need 77
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["wisetrim_lab*"]
+
+[tool.setuptools.package-data]
+wisetrim_lab = ["*.jinja"]

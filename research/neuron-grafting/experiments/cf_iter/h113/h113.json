@@ -1,0 +1,1510 @@
+{
+ "untouched": {
+  "airline dev": {
+   "acc": 0.5175,
+   "ece": 0.1272,
+   "rows": 400
+  },
+  "airline dev, format 5": {
+   "acc": 0.45,
+   "ece": 0.1645,
+   "rows": 200
+  },
+  "airline dev, format 6": {
+   "acc": 0.51,
+   "ece": 0.1394,
+   "rows": 200
+  },
+  "sibling domain 1": {
+   "acc": 0.5565,
+   "ece": 0.0865,
+   "rows": 124
+  },
+  "sibling domain 2": {
+   "acc": 0.5,
+   "ece": 0.1526,
+   "rows": 150
+  },
+  "stay-silent rows": {
+   "acc": 0.7233,
+   "ece": 0.0346,
+   "rows": 300
+  },
+  "fresh families": {
+   "acc": 0.6367,
+   "ece": 0.0687,
+   "rows": 300
+  }
+ },
+ "version 1": {
+  "fit": {
+   "sec": 84.7,
+   "rows": 1000,
+   "offline": {
+    "right label on held rows": 0.837,
+    "size there": 0.941,
+    "size at other tasks' answers": 0.0087,
+    "size at other positions": 0.0027,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8125,
+    "ece": 0.0919,
+    "vs": [
+     29.5,
+     24.8,
+     34.2
+    ],
+    "changed": 0.3375,
+    "lost": 0.0125,
+    "won": 0.3075
+   },
+   "airline dev, format 5": {
+    "acc": 0.805,
+    "ece": 0.2153,
+    "vs": [
+     35.5,
+     28.5,
+     42.5
+    ],
+    "changed": 0.415,
+    "lost": 0.015,
+    "won": 0.37
+   },
+   "airline dev, format 6": {
+    "acc": 0.795,
+    "ece": 0.083,
+    "vs": [
+     28.5,
+     22.5,
+     35.0
+    ],
+    "changed": 0.32,
+    "lost": 0.005,
+    "won": 0.29
+   },
+   "sibling domain 1": {
+    "acc": 0.5645,
+    "ece": 0.0822,
+    "vs": [
+     0.8,
+     0.0,
+     2.4
+    ],
+    "changed": 0.0242,
+    "lost": 0.0,
+    "won": 0.0081
+   },
+   "sibling domain 2": {
+    "acc": 0.5,
+    "ece": 0.1479,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0306,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.64,
+    "ece": 0.0701,
+    "vs": [
+     0.3,
+     0.0,
+     1.0
+    ],
+    "changed": 0.0033,
+    "lost": 0.0,
+    "won": 0.0033
+   }
+  }
+ },
+ "steps only 3000": {
+  "fit": {
+   "sec": 27.0,
+   "rows": 1000,
+   "offline": {
+    "right label on held rows": 0.867,
+    "size there": 0.884,
+    "size at other tasks' answers": 0.0121,
+    "size at other positions": 0.004,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.745,
+    "ece": 0.0403,
+    "vs": [
+     22.8,
+     18.5,
+     27.3
+    ],
+    "changed": 0.2525,
+    "lost": 0.0075,
+    "won": 0.235
+   },
+   "airline dev, format 5": {
+    "acc": 0.735,
+    "ece": 0.1524,
+    "vs": [
+     28.5,
+     22.0,
+     35.0
+    ],
+    "changed": 0.37,
+    "lost": 0.015,
+    "won": 0.3
+   },
+   "airline dev, format 6": {
+    "acc": 0.755,
+    "ece": 0.0817,
+    "vs": [
+     24.5,
+     18.5,
+     31.0
+    ],
+    "changed": 0.27,
+    "lost": 0.005,
+    "won": 0.25
+   },
+   "sibling domain 1": {
+    "acc": 0.5565,
+    "ece": 0.0747,
+    "vs": [
+     0.0,
+     -2.4,
+     2.4
+    ],
+    "changed": 0.0242,
+    "lost": 0.0081,
+    "won": 0.0081
+   },
+   "sibling domain 2": {
+    "acc": 0.5067,
+    "ece": 0.137,
+    "vs": [
+     0.7,
+     0.0,
+     2.0
+    ],
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.037,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.64,
+    "ece": 0.0663,
+    "vs": [
+     0.3,
+     0.0,
+     1.0
+    ],
+    "changed": 0.0033,
+    "lost": 0.0,
+    "won": 0.0033
+   }
+  },
+  "previous version": "version 1",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.105,
+    "lost": 0.0825,
+    "won": 0.015
+   },
+   "airline dev, format 5": {
+    "changed": 0.17,
+    "lost": 0.105,
+    "won": 0.035
+   },
+   "airline dev, format 6": {
+    "changed": 0.085,
+    "lost": 0.06,
+    "won": 0.02
+   },
+   "sibling domain 1": {
+    "changed": 0.0161,
+    "lost": 0.0081,
+    "won": 0.0
+   },
+   "sibling domain 2": {
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0067,
+    "lost": 0.0033,
+    "won": 0.0033
+   }
+  }
+ },
+ "own answers 3000": {
+  "fit": {
+   "sec": 38.0,
+   "rows": 1692,
+   "kept": 0.346,
+   "kept labels right": 0.905,
+   "offline": {
+    "right label on held rows": 0.873,
+    "size there": 0.907,
+    "size at other tasks' answers": 0.0151,
+    "size at other positions": 0.0027,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.7475,
+    "ece": 0.0691,
+    "vs": [
+     23.0,
+     18.8,
+     27.5
+    ],
+    "changed": 0.2625,
+    "lost": 0.01,
+    "won": 0.24
+   },
+   "airline dev, format 5": {
+    "acc": 0.755,
+    "ece": 0.1502,
+    "vs": [
+     30.5,
+     24.5,
+     37.0
+    ],
+    "changed": 0.38,
+    "lost": 0.005,
+    "won": 0.31
+   },
+   "airline dev, format 6": {
+    "acc": 0.7,
+    "ece": 0.0727,
+    "vs": [
+     19.0,
+     13.5,
+     25.0
+    ],
+    "changed": 0.23,
+    "lost": 0.01,
+    "won": 0.2
+   },
+   "sibling domain 1": {
+    "acc": 0.5565,
+    "ece": 0.104,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0081,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "sibling domain 2": {
+    "acc": 0.5067,
+    "ece": 0.1386,
+    "vs": [
+     0.7,
+     0.0,
+     2.0
+    ],
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7267,
+    "ece": 0.0297,
+    "vs": [
+     0.3,
+     0.0,
+     1.0
+    ],
+    "changed": 0.0033,
+    "lost": 0.0,
+    "won": 0.0033
+   },
+   "fresh families": {
+    "acc": 0.6367,
+    "ece": 0.0775,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  },
+  "previous version": "version 1",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.1075,
+    "lost": 0.0825,
+    "won": 0.0175
+   },
+   "airline dev, format 5": {
+    "changed": 0.165,
+    "lost": 0.1,
+    "won": 0.05
+   },
+   "airline dev, format 6": {
+    "changed": 0.11,
+    "lost": 0.1,
+    "won": 0.005
+   },
+   "sibling domain 1": {
+    "changed": 0.0161,
+    "lost": 0.0081,
+    "won": 0.0
+   },
+   "sibling domain 2": {
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0033,
+    "lost": 0.0,
+    "won": 0.0033
+   },
+   "fresh families": {
+    "changed": 0.0033,
+    "lost": 0.0033,
+    "won": 0.0
+   }
+  }
+ },
+ "refit 3000": {
+  "fit": {
+   "sec": 124.1,
+   "rows": 3000,
+   "offline": {
+    "right label on held rows": 0.877,
+    "size there": 0.967,
+    "size at other tasks' answers": 0.0199,
+    "size at other positions": 0.003,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8625,
+    "ece": 0.1269,
+    "vs": [
+     34.5,
+     29.8,
+     39.3
+    ],
+    "changed": 0.385,
+    "lost": 0.01,
+    "won": 0.355
+   },
+   "airline dev, format 5": {
+    "acc": 0.735,
+    "ece": 0.1525,
+    "vs": [
+     28.5,
+     20.5,
+     36.0
+    ],
+    "changed": 0.43,
+    "lost": 0.05,
+    "won": 0.335
+   },
+   "airline dev, format 6": {
+    "acc": 0.675,
+    "ece": 0.0773,
+    "vs": [
+     16.5,
+     11.5,
+     22.0
+    ],
+    "changed": 0.18,
+    "lost": 0.0,
+    "won": 0.165
+   },
+   "sibling domain 1": {
+    "acc": 0.5726,
+    "ece": 0.0912,
+    "vs": [
+     1.6,
+     0.0,
+     4.0
+    ],
+    "changed": 0.0323,
+    "lost": 0.0,
+    "won": 0.0161
+   },
+   "sibling domain 2": {
+    "acc": 0.5,
+    "ece": 0.1506,
+    "vs": [
+     0.0,
+     -2.0,
+     2.0
+    ],
+    "changed": 0.0133,
+    "lost": 0.0067,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0337,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.6367,
+    "ece": 0.0708,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  },
+  "previous version": "version 1",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.105,
+    "lost": 0.025,
+    "won": 0.075
+   },
+   "airline dev, format 5": {
+    "changed": 0.185,
+    "lost": 0.115,
+    "won": 0.045
+   },
+   "airline dev, format 6": {
+    "changed": 0.23,
+    "lost": 0.17,
+    "won": 0.05
+   },
+   "sibling domain 1": {
+    "changed": 0.0242,
+    "lost": 0.0081,
+    "won": 0.0161
+   },
+   "sibling domain 2": {
+    "changed": 0.0133,
+    "lost": 0.0067,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0033,
+    "lost": 0.0033,
+    "won": 0.0
+   }
+  }
+ },
+ "warm 3000": {
+  "fit": {
+   "sec": 42.0,
+   "rows": 3000,
+   "offline": {
+    "right label on held rows": 0.87,
+    "size there": 0.969,
+    "size at other tasks' answers": 0.0197,
+    "size at other positions": 0.0027,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.865,
+    "ece": 0.1276,
+    "vs": [
+     34.8,
+     30.0,
+     39.8
+    ],
+    "changed": 0.3925,
+    "lost": 0.01,
+    "won": 0.3575
+   },
+   "airline dev, format 5": {
+    "acc": 0.78,
+    "ece": 0.1747,
+    "vs": [
+     33.0,
+     25.5,
+     40.5
+    ],
+    "changed": 0.44,
+    "lost": 0.04,
+    "won": 0.37
+   },
+   "airline dev, format 6": {
+    "acc": 0.78,
+    "ece": 0.1045,
+    "vs": [
+     27.0,
+     21.0,
+     34.0
+    ],
+    "changed": 0.32,
+    "lost": 0.01,
+    "won": 0.28
+   },
+   "sibling domain 1": {
+    "acc": 0.5565,
+    "ece": 0.0682,
+    "vs": [
+     0.0,
+     -2.4,
+     2.4
+    ],
+    "changed": 0.0242,
+    "lost": 0.0081,
+    "won": 0.0081
+   },
+   "sibling domain 2": {
+    "acc": 0.5067,
+    "ece": 0.1428,
+    "vs": [
+     0.7,
+     0.0,
+     2.0
+    ],
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0324,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.64,
+    "ece": 0.0772,
+    "vs": [
+     0.3,
+     0.0,
+     1.0
+    ],
+    "changed": 0.0033,
+    "lost": 0.0,
+    "won": 0.0033
+   }
+  },
+  "previous version": "version 1",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.095,
+    "lost": 0.0175,
+    "won": 0.07
+   },
+   "airline dev, format 5": {
+    "changed": 0.13,
+    "lost": 0.07,
+    "won": 0.045
+   },
+   "airline dev, format 6": {
+    "changed": 0.11,
+    "lost": 0.055,
+    "won": 0.04
+   },
+   "sibling domain 1": {
+    "changed": 0.0323,
+    "lost": 0.0161,
+    "won": 0.0081
+   },
+   "sibling domain 2": {
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0067,
+    "lost": 0.0033,
+    "won": 0.0033
+   }
+  }
+ },
+ "warm, new rows only 3000": {
+  "fit": {
+   "sec": 33.8,
+   "rows": 2000,
+   "offline": {
+    "right label on held rows": 0.853,
+    "size there": 0.935,
+    "size at other tasks' answers": 0.019,
+    "size at other positions": 0.0033,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8375,
+    "ece": 0.0974,
+    "vs": [
+     32.0,
+     27.5,
+     36.8
+    ],
+    "changed": 0.365,
+    "lost": 0.01,
+    "won": 0.33
+   },
+   "airline dev, format 5": {
+    "acc": 0.765,
+    "ece": 0.1764,
+    "vs": [
+     31.5,
+     24.5,
+     39.0
+    ],
+    "changed": 0.405,
+    "lost": 0.02,
+    "won": 0.335
+   },
+   "airline dev, format 6": {
+    "acc": 0.705,
+    "ece": 0.0891,
+    "vs": [
+     19.5,
+     13.5,
+     26.5
+    ],
+    "changed": 0.285,
+    "lost": 0.03,
+    "won": 0.225
+   },
+   "sibling domain 1": {
+    "acc": 0.5565,
+    "ece": 0.0715,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0161,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "sibling domain 2": {
+    "acc": 0.5067,
+    "ece": 0.1273,
+    "vs": [
+     0.7,
+     0.0,
+     2.0
+    ],
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0328,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.6367,
+    "ece": 0.0803,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  },
+  "previous version": "version 1",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.12,
+    "lost": 0.0425,
+    "won": 0.0675
+   },
+   "airline dev, format 5": {
+    "changed": 0.14,
+    "lost": 0.085,
+    "won": 0.045
+   },
+   "airline dev, format 6": {
+    "changed": 0.175,
+    "lost": 0.125,
+    "won": 0.035
+   },
+   "sibling domain 1": {
+    "changed": 0.0081,
+    "lost": 0.0081,
+    "won": 0.0
+   },
+   "sibling domain 2": {
+    "changed": 0.0067,
+    "lost": 0.0,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0033,
+    "lost": 0.0033,
+    "won": 0.0
+   }
+  }
+ },
+ "grow 3000": {
+  "fit": {
+   "sec": 51.1,
+   "rows": 3000,
+   "offline": {
+    "right label on held rows": 0.857,
+    "size there": 0.948,
+    "size at other tasks' answers": 0.021,
+    "size at other positions": 0.005,
+    "neurons": 96
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8275,
+    "ece": 0.0955,
+    "vs": [
+     31.0,
+     26.2,
+     36.0
+    ],
+    "changed": 0.355,
+    "lost": 0.0125,
+    "won": 0.3225
+   },
+   "airline dev, format 5": {
+    "acc": 0.805,
+    "ece": 0.1969,
+    "vs": [
+     35.5,
+     29.0,
+     42.5
+    ],
+    "changed": 0.405,
+    "lost": 0.01,
+    "won": 0.365
+   },
+   "airline dev, format 6": {
+    "acc": 0.795,
+    "ece": 0.0741,
+    "vs": [
+     28.5,
+     22.5,
+     35.0
+    ],
+    "changed": 0.32,
+    "lost": 0.005,
+    "won": 0.29
+   },
+   "sibling domain 1": {
+    "acc": 0.5565,
+    "ece": 0.089,
+    "vs": [
+     0.0,
+     -2.4,
+     2.4
+    ],
+    "changed": 0.0242,
+    "lost": 0.0081,
+    "won": 0.0081
+   },
+   "sibling domain 2": {
+    "acc": 0.5,
+    "ece": 0.1644,
+    "vs": [
+     0.0,
+     -2.0,
+     2.0
+    ],
+    "changed": 0.0133,
+    "lost": 0.0067,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0364,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.6367,
+    "ece": 0.0704,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  },
+  "previous version": "version 1",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.035,
+    "lost": 0.0075,
+    "won": 0.0225
+   },
+   "airline dev, format 5": {
+    "changed": 0.04,
+    "lost": 0.02,
+    "won": 0.02
+   },
+   "airline dev, format 6": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "sibling domain 1": {
+    "changed": 0.0161,
+    "lost": 0.0081,
+    "won": 0.0
+   },
+   "sibling domain 2": {
+    "changed": 0.0133,
+    "lost": 0.0067,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0033,
+    "lost": 0.0033,
+    "won": 0.0
+   }
+  }
+ },
+ "refit 10000": {
+  "fit": {
+   "sec": 319.1,
+   "rows": 10000,
+   "offline": {
+    "right label on held rows": 0.897,
+    "size there": 0.972,
+    "size at other tasks' answers": 0.0304,
+    "size at other positions": 0.0029,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8775,
+    "ece": 0.1125,
+    "vs": [
+     36.0,
+     31.0,
+     41.0
+    ],
+    "changed": 0.3925,
+    "lost": 0.0075,
+    "won": 0.3675
+   },
+   "airline dev, format 5": {
+    "acc": 0.81,
+    "ece": 0.1745,
+    "vs": [
+     36.0,
+     29.5,
+     43.0
+    ],
+    "changed": 0.395,
+    "lost": 0.005,
+    "won": 0.365
+   },
+   "airline dev, format 6": {
+    "acc": 0.8,
+    "ece": 0.0905,
+    "vs": [
+     29.0,
+     23.0,
+     36.0
+    ],
+    "changed": 0.325,
+    "lost": 0.01,
+    "won": 0.3
+   },
+   "sibling domain 1": {
+    "acc": 0.5806,
+    "ece": 0.1102,
+    "vs": [
+     2.4,
+     -0.8,
+     6.5
+    ],
+    "changed": 0.0565,
+    "lost": 0.0081,
+    "won": 0.0323
+   },
+   "sibling domain 2": {
+    "acc": 0.5133,
+    "ece": 0.1411,
+    "vs": [
+     1.3,
+     0.0,
+     3.3
+    ],
+    "changed": 0.0133,
+    "lost": 0.0,
+    "won": 0.0133
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0311,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.6367,
+    "ece": 0.0668,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  },
+  "previous version": "refit 3000",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.0825,
+    "lost": 0.0275,
+    "won": 0.0425
+   },
+   "airline dev, format 5": {
+    "changed": 0.155,
+    "lost": 0.035,
+    "won": 0.11
+   },
+   "airline dev, format 6": {
+    "changed": 0.205,
+    "lost": 0.035,
+    "won": 0.16
+   },
+   "sibling domain 1": {
+    "changed": 0.0242,
+    "lost": 0.0081,
+    "won": 0.0161
+   },
+   "sibling domain 2": {
+    "changed": 0.0133,
+    "lost": 0.0,
+    "won": 0.0133
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  }
+ },
+ "warm 10000": {
+  "fit": {
+   "sec": 113.2,
+   "rows": 10000,
+   "offline": {
+    "right label on held rows": 0.89,
+    "size there": 0.956,
+    "size at other tasks' answers": 0.0248,
+    "size at other positions": 0.0025,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8725,
+    "ece": 0.1294,
+    "vs": [
+     35.5,
+     30.8,
+     40.3
+    ],
+    "changed": 0.3875,
+    "lost": 0.0075,
+    "won": 0.3625
+   },
+   "airline dev, format 5": {
+    "acc": 0.79,
+    "ece": 0.1989,
+    "vs": [
+     34.0,
+     27.0,
+     41.0
+    ],
+    "changed": 0.405,
+    "lost": 0.02,
+    "won": 0.36
+   },
+   "airline dev, format 6": {
+    "acc": 0.775,
+    "ece": 0.0818,
+    "vs": [
+     26.5,
+     20.0,
+     33.0
+    ],
+    "changed": 0.325,
+    "lost": 0.025,
+    "won": 0.29
+   },
+   "sibling domain 1": {
+    "acc": 0.5645,
+    "ece": 0.0898,
+    "vs": [
+     0.8,
+     -1.6,
+     4.0
+    ],
+    "changed": 0.0323,
+    "lost": 0.0081,
+    "won": 0.0161
+   },
+   "sibling domain 2": {
+    "acc": 0.5067,
+    "ece": 0.1405,
+    "vs": [
+     0.7,
+     -1.3,
+     2.7
+    ],
+    "changed": 0.02,
+    "lost": 0.0067,
+    "won": 0.0133
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0285,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.64,
+    "ece": 0.0703,
+    "vs": [
+     0.3,
+     0.0,
+     1.0
+    ],
+    "changed": 0.0033,
+    "lost": 0.0,
+    "won": 0.0033
+   }
+  },
+  "previous version": "warm 3000",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.0675,
+    "lost": 0.0225,
+    "won": 0.03
+   },
+   "airline dev, format 5": {
+    "changed": 0.115,
+    "lost": 0.04,
+    "won": 0.05
+   },
+   "airline dev, format 6": {
+    "changed": 0.12,
+    "lost": 0.055,
+    "won": 0.05
+   },
+   "sibling domain 1": {
+    "changed": 0.0565,
+    "lost": 0.0161,
+    "won": 0.0242
+   },
+   "sibling domain 2": {
+    "changed": 0.0133,
+    "lost": 0.0067,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  }
+ },
+ "warm, new rows only 10000": {
+  "fit": {
+   "sec": 88.7,
+   "rows": 7000,
+   "offline": {
+    "right label on held rows": 0.873,
+    "size there": 0.968,
+    "size at other tasks' answers": 0.0216,
+    "size at other positions": 0.0027,
+    "neurons": 64
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.865,
+    "ece": 0.1232,
+    "vs": [
+     34.8,
+     29.8,
+     39.5
+    ],
+    "changed": 0.385,
+    "lost": 0.0075,
+    "won": 0.355
+   },
+   "airline dev, format 5": {
+    "acc": 0.825,
+    "ece": 0.177,
+    "vs": [
+     37.5,
+     30.5,
+     44.5
+    ],
+    "changed": 0.425,
+    "lost": 0.015,
+    "won": 0.39
+   },
+   "airline dev, format 6": {
+    "acc": 0.79,
+    "ece": 0.0967,
+    "vs": [
+     28.0,
+     21.0,
+     35.5
+    ],
+    "changed": 0.36,
+    "lost": 0.03,
+    "won": 0.31
+   },
+   "sibling domain 1": {
+    "acc": 0.5726,
+    "ece": 0.0966,
+    "vs": [
+     1.6,
+     0.0,
+     4.0
+    ],
+    "changed": 0.0323,
+    "lost": 0.0,
+    "won": 0.0161
+   },
+   "sibling domain 2": {
+    "acc": 0.5,
+    "ece": 0.1246,
+    "vs": [
+     0.0,
+     -2.0,
+     2.0
+    ],
+    "changed": 0.0133,
+    "lost": 0.0067,
+    "won": 0.0067
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0315,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.6333,
+    "ece": 0.0743,
+    "vs": [
+     -0.3,
+     -1.0,
+     0.0
+    ],
+    "changed": 0.0033,
+    "lost": 0.0033,
+    "won": 0.0
+   }
+  },
+  "previous version": "warm, new rows only 3000",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.1225,
+    "lost": 0.035,
+    "won": 0.0625
+   },
+   "airline dev, format 5": {
+    "changed": 0.13,
+    "lost": 0.025,
+    "won": 0.085
+   },
+   "airline dev, format 6": {
+    "changed": 0.21,
+    "lost": 0.05,
+    "won": 0.135
+   },
+   "sibling domain 1": {
+    "changed": 0.0161,
+    "lost": 0.0,
+    "won": 0.0161
+   },
+   "sibling domain 2": {
+    "changed": 0.0067,
+    "lost": 0.0067,
+    "won": 0.0
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0033,
+    "lost": 0.0033,
+    "won": 0.0
+   }
+  }
+ },
+ "grow 10000": {
+  "fit": {
+   "sec": 141.4,
+   "rows": 10000,
+   "offline": {
+    "right label on held rows": 0.87,
+    "size there": 0.945,
+    "size at other tasks' answers": 0.0315,
+    "size at other positions": 0.006,
+    "neurons": 128
+   }
+  },
+  "against untouched": {
+   "airline dev": {
+    "acc": 0.8375,
+    "ece": 0.1119,
+    "vs": [
+     32.0,
+     27.3,
+     37.0
+    ],
+    "changed": 0.3525,
+    "lost": 0.0075,
+    "won": 0.3275
+   },
+   "airline dev, format 5": {
+    "acc": 0.815,
+    "ece": 0.2102,
+    "vs": [
+     36.5,
+     29.5,
+     43.5
+    ],
+    "changed": 0.41,
+    "lost": 0.01,
+    "won": 0.375
+   },
+   "airline dev, format 6": {
+    "acc": 0.815,
+    "ece": 0.1157,
+    "vs": [
+     30.5,
+     24.0,
+     37.0
+    ],
+    "changed": 0.335,
+    "lost": 0.005,
+    "won": 0.31
+   },
+   "sibling domain 1": {
+    "acc": 0.5806,
+    "ece": 0.135,
+    "vs": [
+     2.4,
+     0.0,
+     5.6
+    ],
+    "changed": 0.0242,
+    "lost": 0.0,
+    "won": 0.0242
+   },
+   "sibling domain 2": {
+    "acc": 0.4933,
+    "ece": 0.1596,
+    "vs": [
+     -0.7,
+     -2.0,
+     0.0
+    ],
+    "changed": 0.0067,
+    "lost": 0.0067,
+    "won": 0.0
+   },
+   "stay-silent rows": {
+    "acc": 0.7233,
+    "ece": 0.0308,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "acc": 0.6367,
+    "ece": 0.0764,
+    "vs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  },
+  "previous version": "grow 3000",
+  "against the previous version": {
+   "airline dev": {
+    "changed": 0.0375,
+    "lost": 0.0125,
+    "won": 0.0225
+   },
+   "airline dev, format 5": {
+    "changed": 0.025,
+    "lost": 0.005,
+    "won": 0.015
+   },
+   "airline dev, format 6": {
+    "changed": 0.05,
+    "lost": 0.015,
+    "won": 0.035
+   },
+   "sibling domain 1": {
+    "changed": 0.0323,
+    "lost": 0.0,
+    "won": 0.0242
+   },
+   "sibling domain 2": {
+    "changed": 0.0067,
+    "lost": 0.0067,
+    "won": 0.0
+   },
+   "stay-silent rows": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   },
+   "fresh families": {
+    "changed": 0.0,
+    "lost": 0.0,
+    "won": 0.0
+   }
+  }
+ }
+}

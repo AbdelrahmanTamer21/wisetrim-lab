@@ -1,0 +1,64 @@
+% Figure 1: Single-block neuron grafting schematic (formal notation matching Figs. 2-3).
+\begin{tikzpicture}[font=\sffamily\footnotesize, >={Latex[length=1.6mm]},
+  blk/.style={draw=black!45, fill=black!4, minimum width=17mm, minimum height=4.2mm, inner sep=0pt, rounded corners=0.6pt},
+  box/.style={draw=black!55, fill=white, rounded corners=1.2pt, align=center, inner sep=2.5pt},
+  neu/.style={circle, draw=black!45, fill=black!8, minimum size=2.6mm, inner sep=0pt},
+  gneu/.style={circle, draw=graft, fill=graft!55, minimum size=2.6mm, inner sep=0pt},
+  ttl/.style={font=\sffamily\bfseries\footnotesize, anchor=west}]
+
+% ---------- (a) Target block ----------
+\node[ttl] at (-0.95,4.75) {(a) Target block};
+\node[blk] (b1)  at (0,0.30) {\scriptsize block 0};
+\node[font=\sffamily\scriptsize] at (0,0.82) {$\vdots$};
+\node[blk] (b11) at (0,1.30) {\scriptsize block 11};
+\node[blk, draw=graft, fill=graft!18, line width=0.7pt] (b12) at (0,1.86) {\scriptsize\bfseries block 12};
+\node[blk] (b13) at (0,2.42) {\scriptsize block 13};
+\node[font=\sffamily\scriptsize] at (0,2.96) {$\vdots$};
+\node[blk] (b24) at (0,3.42) {\scriptsize block 23};
+\node[box, draw=black!35, font=\sffamily\scriptsize] (ans) at (0,4.15) {argmax option logit};
+\node[font=\sffamily\scriptsize, align=center, text=black!70] (inp) at (0,-0.42) {prompt + shuffled options};
+\draw[->, black!55] (inp) -- (b1);
+\draw[->, black!55] (b24) -- (ans);
+\draw[->, black!55] (b11) -- (b12);
+\draw[->, black!55] (b12) -- (b13);
+\node[font=\sffamily\scriptsize, text=graft, align=left, anchor=west] at (-0.95,-1.02) {single mid-depth MLP,\\[-1pt]final answer token};
+
+% ---------- (b) Dormant slots ----------
+\begin{scope}[shift={(2.60,0)}]
+\node[ttl] at (-0.35,4.75) {(b) Dormant MLP slots (0.8B)};
+\node[box, minimum width=38mm, minimum height=4mm, fill=black!4] (x) at (1.9,0.30) {\scriptsize post-norm input $x \in \mathbb{R}^{1024}$};
+\node[box, minimum width=38mm, minimum height=4mm, fill=black!4] (o) at (1.9,3.42) {\scriptsize residual update $\sum_i f_i(x)$};
+\foreach \i in {0,...,13} {
+  \pgfmathsetmacro\xx{0.2+\i*0.262}
+  \node[neu] (n\i) at (\xx,1.86) {};
+  \draw[black!18] (x.north) -- (n\i.south);
+  \draw[black!18] (n\i.north) -- (o.south);
+}
+\foreach \i in {3,8,11} {
+  \pgfmathsetmacro\xx{0.2+\i*0.262}
+  \node[gneu] (g\i) at (\xx,1.86) {};
+  \draw[graft, line width=0.5pt] (x.north) -- (g\i.south);
+  \draw[write, line width=0.5pt] (g\i.north) -- (o.south);
+}
+\node[font=\sffamily\scriptsize, text=black!75, fill=white, inner sep=1.2pt, rounded corners=1pt] at (1.9,2.66) {$d_{\text{ff}}\!=\!3{,}584$ MLP units};
+\node[font=\sffamily\scriptsize, text=graft, align=left, anchor=west] at (-0.35,-0.62) {Replace 64 lowest-energy units:\\[-1pt]196{,}608 weights (0.026\%).\\[-1pt]Archive original slices for\\[-1pt]bit-exact reversal ($\max|\Delta W|\!=\!0$).};
+\end{scope}
+
+% ---------- (c) Offline unit objective ----------
+\begin{scope}[shift={(7.45,0)}]
+\node[ttl] at (-0.35,4.75) {(c) Grafted SwiGLU unit objective};
+\node[box, fill=black!4, minimum width=9mm] (xx) at (0.25,0.30) {$x$};
+\node[box, draw=graft, fill=graft!14, minimum width=24mm] (gate) at (1.15,1.55) {\scriptsize\textbf{gate row} $g_i$\\[-1pt]\scriptsize $\mathrm{SiLU}(g_i^\top x)$};
+\node[box, draw=graft, fill=graft!14, minimum width=20mm] (up) at (3.75,1.55) {\scriptsize\textbf{up row} $u_i$\\[-1pt]\scriptsize $u_i^\top x$};
+\node[circle, draw=black!60, inner sep=0.8pt] (mul) at (2.45,2.55) {$\times$};
+\node[box, draw=write, fill=write!16, minimum width=44mm] (down) at (2.45,3.42) {\scriptsize\textbf{down column} $d_i \in \operatorname{span}(D_b)$};
+\draw[->, black!60] (xx.north) |- (0.45,0.95) -| (gate.south);
+\draw[->, black!60] (0.45,0.95) -| (up.south);
+\draw[->, graft] (gate.north) |- (mul.west);
+\draw[->, graft] (up.north) |- (mul.east);
+\draw[->, write] (mul) -- (down);
+\draw[->, write] (down.north) -- ++(0,0.42) node[above, font=\sffamily\scriptsize, text=write] {$F_\Theta(x) = \sum_{i=1}^{64} f_i(x)$ into residual stream};
+\node[box, draw=write, fill=write!10, align=left, anchor=north west, minimum width=27mm, font=\sffamily\scriptsize] (on) at (-0.35,-0.25) {\textbf{Task answers ($X_{\text{task}}$)}\\[-1pt]match steering target\\[-1pt]$F_\Theta(x) \approx v_{y}$};
+\node[box, draw=quiet, fill=quiet!10, align=left, anchor=north west, minimum width=27mm, font=\sffamily\scriptsize] (off) at (2.55,-0.25) {\textbf{Stay-silent ($X_{\text{neg}}$)}\\[-1pt]suppress residual write\\[-1pt]$F_\Theta(z) \approx 0$};
+\end{scope}
+\end{tikzpicture}

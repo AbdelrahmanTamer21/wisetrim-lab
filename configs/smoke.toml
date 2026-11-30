@@ -1,0 +1,49 @@
+# Public example: MultiDoGO airline on the public OneJev1.6-0.8B checkpoint.
+# Rows: python examples/multidogo.py <parquet_dir> airline data/airline_small.jsonl
+# Run with WISETRIM_LEDGER=runs/smoke_ledger.jsonl so the smoke run does not spend the real ledger.
+run_root = "runs"
+
+[task]
+id = "multidogo-airline"
+state_format = "A: {history}\nB: {utterance}"
+
+[data]
+rows = "data/airline_small.jsonl"
+split = { train = 0.7, dev = 0.1, test = 0.2 }
+seed = 0
+
+[model]
+path = "OmniJev/OneJev1.6-0.8B"
+revision = "c89933c277629b707895bff752c61d2b0664c85e"
+layers = [8, 12, 16, 20]
+dtype = "bfloat16"
+
+[fit]
+C = [0.0003, 0.001, 0.003, 0.01, 0.03]
+alpha = [0.0, 0.25, 0.5, 0.75, 0.85, 0.9, 0.95, 1.0]
+min_class_n = 5
+tol_macro = 0.01
+tol_class = 0.05
+
+[controls]
+e5 = true
+
+[endpoint]
+margin = 0.0
+# prereg refuses an endpoint whose estimated chance of a PASS is below power_min (default 0.5); a smoke set is small,
+# so accept it on the record. For several endpoints use [[endpoint]] entries (see docs/surgery/DIAGNOSE.md).
+power_min = 0
+
+[augment]
+history_free = false
+
+[retention]
+rows = ["data/fastfood.jsonl"]
+n = 40
+margin = 0.01
+
+# A weight edit, scored by the same protocol: WiSE merge halfway toward Qwen3.5-0.8B (same architecture).
+[[candidate]]
+name = "wise-0.5"
+edit = "wisetrim_lab.edits:task_arith"
+args = { donor = "Qwen/Qwen3.5-0.8B", revision = "2fc06364715b967f1860aea9cf38778875588b17", t = 0.5 }

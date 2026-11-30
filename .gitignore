@@ -1,0 +1,22 @@
+runs/
+data/*
+!data/airline_wordings.jsonl
+ledger.jsonl
+__pycache__/
+*.egg-info/
+.venv/
+ledger.jsonl.lock
+.pytest_cache/
+.ruff_cache/
+
+# research caches and build output (see research/neuron-grafting/README.md)
+research/**/*.pt
+research/**/paper.log
+research/**/paper.pdf
+research/**/decks/
+research/**/_flat/
+.council/
+
+# arXiv source bundle and form text: submission material, rebuilt from the paper sources
+research/**/arxiv_submission.tar.gz
+research/**/arxiv_listing.md

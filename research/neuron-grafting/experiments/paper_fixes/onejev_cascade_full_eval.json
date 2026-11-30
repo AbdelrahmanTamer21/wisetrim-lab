@@ -1,0 +1,166 @@
+{
+  "winner": "Capped 10k+w4x th=2.0 d=1.08 t=0.10",
+  "sets": {
+    "far wordings (CLINC, six shared intents)": {
+      "acc": 0.8969,
+      "right": 635,
+      "calibration error": 0.0865,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          -0.4,
+          -1.7,
+          0.8
+        ],
+        "answers changed": 0.0339,
+        "right to wrong": 0.0169
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          2.1,
+          0.6,
+          3.8
+        ],
+        "answers changed": 0.0565,
+        "right to wrong": 0.0127
+      }
+    },
+    "airline dev": {
+      "acc": 0.8698,
+      "right": 1950,
+      "calibration error": 0.0423,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          37.1,
+          35.5,
+          38.6
+        ],
+        "answers changed": 0.4157,
+        "right to wrong": 0.0107
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          1.1,
+          -0.2,
+          2.4
+        ],
+        "answers changed": 0.1039,
+        "right to wrong": 0.0393
+      }
+    },
+    "airline dev 800 to 1200, format 5": {
+      "acc": 0.7925,
+      "right": 317,
+      "calibration error": 0.1517,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          31.0,
+          26.2,
+          35.8
+        ],
+        "answers changed": 0.4425,
+        "right to wrong": 0.04
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          -1.2,
+          -5.0,
+          2.4
+        ],
+        "answers changed": 0.1875,
+        "right to wrong": 0.0925
+      }
+    },
+    "airline dev 800 to 1200, format 6": {
+      "acc": 0.8475,
+      "right": 339,
+      "calibration error": 0.071,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          36.8,
+          32.9,
+          40.9
+        ],
+        "answers changed": 0.4,
+        "right to wrong": 0.0
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          10.0,
+          5.8,
+          14.4
+        ],
+        "answers changed": 0.1675,
+        "right to wrong": 0.0225
+      }
+    },
+    "families never in the stay-silent rows": {
+      "acc": 0.6467,
+      "right": 194,
+      "calibration error": 0.1314,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          0.7,
+          -1.2,
+          2.6
+        ],
+        "answers changed": 0.04,
+        "right to wrong": 0.01
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          0.7,
+          -1.2,
+          2.6
+        ],
+        "answers changed": 0.04,
+        "right to wrong": 0.01
+      }
+    },
+    "sibling domain 1": {
+      "acc": 0.5726,
+      "right": 71,
+      "calibration error": 0.0987,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          1.6,
+          0.0,
+          4.1
+        ],
+        "answers changed": 0.0242,
+        "right to wrong": 0.0
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          -0.8,
+          -3.4,
+          1.8
+        ],
+        "answers changed": 0.0323,
+        "right to wrong": 0.0161
+      }
+    },
+    "sibling domain 2": {
+      "acc": 0.4933,
+      "right": 74,
+      "calibration error": 0.1448,
+      "against untouched": {
+        "points [95%, by conversation]": [
+          -0.7,
+          -2.1,
+          0.0
+        ],
+        "answers changed": 0.0133,
+        "right to wrong": 0.0067
+      },
+      "against opus_1block": {
+        "points [95%, by conversation]": [
+          -2.0,
+          -4.2,
+          0.0
+        ],
+        "answers changed": 0.0267,
+        "right to wrong": 0.02
+      }
+    }
+  }
+}

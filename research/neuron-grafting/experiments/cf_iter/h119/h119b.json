@@ -1,0 +1,1283 @@
+{
+ "tie rule": "an exact tie between two option logits goes to the option shown first",
+ "practice rows": {
+  "rows": 2242,
+  "conversations": 260,
+  "correct of rows": {
+   "untouched": [
+    1119,
+    2242
+   ],
+   "same neurons erased": [
+    1117,
+    2242
+   ],
+   "graft, seed 0": [
+    1925,
+    2242
+   ],
+   "graft, seed 1": [
+    1929,
+    2242
+   ],
+   "graft, seed 2": [
+    1922,
+    2242
+   ],
+   "untouched + offsets": [
+    1679,
+    2242
+   ],
+   "graft, seed 0 + offsets": [
+    1981,
+    2242
+   ],
+   "bag of words": [
+    2031,
+    2242
+   ],
+   "bag of words, message only": [
+    2036,
+    2242
+   ],
+   "table of train utterances": [
+    1793,
+    2242
+   ],
+   "always the commonest label": [
+    717,
+    2242
+   ]
+  },
+  "accuracy, % [95%, by conversation]": {
+   "untouched": [
+    49.9,
+    48.3,
+    51.5
+   ],
+   "same neurons erased": [
+    49.8,
+    48.2,
+    51.4
+   ],
+   "graft, seed 0": [
+    85.9,
+    84.2,
+    87.5
+   ],
+   "graft, seed 1": [
+    86.0,
+    84.3,
+    87.6
+   ],
+   "graft, seed 2": [
+    85.7,
+    84.0,
+    87.3
+   ],
+   "untouched + offsets": [
+    74.9,
+    73.0,
+    76.8
+   ],
+   "graft, seed 0 + offsets": [
+    88.4,
+    86.9,
+    89.9
+   ],
+   "bag of words": [
+    90.6,
+    89.3,
+    91.8
+   ],
+   "bag of words, message only": [
+    90.8,
+    89.5,
+    92.0
+   ],
+   "table of train utterances": [
+    80.0,
+    77.6,
+    82.1
+   ],
+   "always the commonest label": [
+    32.0,
+    30.5,
+    33.6
+   ]
+  },
+  "graft seeds": {
+   "each": [
+    0.85861,
+    0.86039,
+    0.85727
+   ],
+   "mean": 0.85876,
+   "spread, points": 0.3
+  },
+  "gain over untouched, points": {
+   "same neurons erased": [
+    -0.1,
+    -0.2,
+    0.0
+   ],
+   "graft, seed 0": [
+    36.0,
+    34.1,
+    37.6
+   ],
+   "graft, seed 1": [
+    36.1,
+    34.3,
+    37.8
+   ],
+   "graft, seed 2": [
+    35.8,
+    34.1,
+    37.5
+   ],
+   "untouched + offsets": [
+    25.0,
+    23.2,
+    26.8
+   ],
+   "graft, seed 0 + offsets": [
+    38.4,
+    36.6,
+    40.2
+   ],
+   "bag of words": [
+    40.7,
+    38.8,
+    42.5
+   ],
+   "bag of words, message only": [
+    40.9,
+    39.1,
+    42.6
+   ],
+   "table of train utterances": [
+    30.1,
+    27.6,
+    32.4
+   ],
+   "always the commonest label": [
+    -17.9,
+    -20.5,
+    -15.3
+   ]
+  },
+  "graft seed 0 over offsets alone, points": [
+   11.0,
+   9.4,
+   12.6
+  ],
+  "graft + offsets over graft, points": [
+   2.5,
+   1.5,
+   3.5
+  ],
+  "first 800 rows / the rest": {
+   "untouched": [
+    [
+     401,
+     800
+    ],
+    [
+     718,
+     1442
+    ]
+   ],
+   "same neurons erased": [
+    [
+     400,
+     800
+    ],
+    [
+     717,
+     1442
+    ]
+   ],
+   "graft, seed 0": [
+    [
+     690,
+     800
+    ],
+    [
+     1235,
+     1442
+    ]
+   ],
+   "graft, seed 1": [
+    [
+     695,
+     800
+    ],
+    [
+     1234,
+     1442
+    ]
+   ],
+   "graft, seed 2": [
+    [
+     690,
+     800
+    ],
+    [
+     1232,
+     1442
+    ]
+   ],
+   "untouched + offsets": [
+    [
+     601,
+     800
+    ],
+    [
+     1078,
+     1442
+    ]
+   ],
+   "graft, seed 0 + offsets": [
+    [
+     711,
+     800
+    ],
+    [
+     1270,
+     1442
+    ]
+   ],
+   "bag of words": [
+    [
+     724,
+     800
+    ],
+    [
+     1307,
+     1442
+    ]
+   ],
+   "bag of words, message only": [
+    [
+     716,
+     800
+    ],
+    [
+     1320,
+     1442
+    ]
+   ],
+   "table of train utterances": [
+    [
+     614,
+     800
+    ],
+    [
+     1179,
+     1442
+    ]
+   ],
+   "always the commonest label": [
+    [
+     250,
+     800
+    ],
+    [
+     467,
+     1442
+    ]
+   ]
+  },
+  "message seen in train / not seen": {
+   "seen rows": 1375,
+   "untouched": [
+    [
+     900,
+     1375
+    ],
+    [
+     219,
+     867
+    ]
+   ],
+   "same neurons erased": [
+    [
+     900,
+     1375
+    ],
+    [
+     217,
+     867
+    ]
+   ],
+   "graft, seed 0": [
+    [
+     1214,
+     1375
+    ],
+    [
+     711,
+     867
+    ]
+   ],
+   "graft, seed 1": [
+    [
+     1205,
+     1375
+    ],
+    [
+     724,
+     867
+    ]
+   ],
+   "graft, seed 2": [
+    [
+     1208,
+     1375
+    ],
+    [
+     714,
+     867
+    ]
+   ],
+   "untouched + offsets": [
+    [
+     1039,
+     1375
+    ],
+    [
+     640,
+     867
+    ]
+   ],
+   "graft, seed 0 + offsets": [
+    [
+     1233,
+     1375
+    ],
+    [
+     748,
+     867
+    ]
+   ],
+   "bag of words": [
+    [
+     1269,
+     1375
+    ],
+    [
+     762,
+     867
+    ]
+   ],
+   "bag of words, message only": [
+    [
+     1266,
+     1375
+    ],
+    [
+     770,
+     867
+    ]
+   ],
+   "table of train utterances": [
+    [
+     1268,
+     1375
+    ],
+    [
+     525,
+     867
+    ]
+   ],
+   "always the commonest label": [
+    [
+     192,
+     1375
+    ],
+    [
+     525,
+     867
+    ]
+   ]
+  },
+  "share of rows by label": {
+   "bookflight": 0.0308,
+   "changeseatassignment": 0.0914,
+   "closinggreeting": 0.0294,
+   "confirmation": 0.1592,
+   "contentonly": 0.3198,
+   "getboardingpass": 0.0388,
+   "getseatinfo": 0.0147,
+   "openinggreeting": 0.1142,
+   "outofdomain": 0.0437,
+   "rejection": 0.0767,
+   "thankyou": 0.0812
+  },
+  "recall by label": {
+   "untouched": {
+    "bookflight": 0.5652,
+    "changeseatassignment": 0.4195,
+    "closinggreeting": 0.7879,
+    "confirmation": 0.7423,
+    "contentonly": 0.0349,
+    "getboardingpass": 0.9885,
+    "getseatinfo": 0.9394,
+    "openinggreeting": 0.9883,
+    "outofdomain": 0.0,
+    "rejection": 0.6221,
+    "thankyou": 0.9615
+   },
+   "untouched + offsets": {
+    "bookflight": 0.4058,
+    "changeseatassignment": 0.5561,
+    "closinggreeting": 0.5303,
+    "confirmation": 0.7591,
+    "contentonly": 0.8647,
+    "getboardingpass": 0.7701,
+    "getseatinfo": 0.2121,
+    "openinggreeting": 0.9844,
+    "outofdomain": 0.0,
+    "rejection": 0.6628,
+    "thankyou": 0.9396
+   },
+   "graft, seed 0": {
+    "bookflight": 0.8116,
+    "changeseatassignment": 0.678,
+    "closinggreeting": 0.8939,
+    "confirmation": 0.8627,
+    "contentonly": 0.9121,
+    "getboardingpass": 1.0,
+    "getseatinfo": 0.7576,
+    "openinggreeting": 0.9922,
+    "outofdomain": 0.2449,
+    "rejection": 0.8488,
+    "thankyou": 0.9505
+   },
+   "graft, seed 0 + offsets": {
+    "bookflight": 0.7391,
+    "changeseatassignment": 0.8293,
+    "closinggreeting": 0.8333,
+    "confirmation": 0.8683,
+    "contentonly": 0.9693,
+    "getboardingpass": 0.9885,
+    "getseatinfo": 0.3939,
+    "openinggreeting": 0.9883,
+    "outofdomain": 0.2755,
+    "rejection": 0.907,
+    "thankyou": 0.9066
+   }
+  },
+  "mean recall over labels": {
+   "untouched": 0.6409,
+   "untouched + offsets": 0.6077,
+   "same neurons erased": 0.6402,
+   "graft, seed 0 + offsets": 0.7908,
+   "graft, seed 0": 0.8138,
+   "graft, seed 1": 0.8074,
+   "graft, seed 2": 0.8181
+  },
+  "points of the graft's gain that come from each label": {
+   "bookflight": 0.8,
+   "changeseatassignment": 2.4,
+   "closinggreeting": 0.3,
+   "confirmation": 1.9,
+   "contentonly": 28.1,
+   "getboardingpass": 0.0,
+   "getseatinfo": -0.3,
+   "openinggreeting": 0.0,
+   "outofdomain": 1.1,
+   "rejection": 1.7,
+   "thankyou": -0.1
+  },
+  "calibration error, ten bins": {
+   "untouched": 0.1273,
+   "graft, seed 0": 0.117,
+   "graft, seed 1": 0.1303,
+   "graft, seed 2": 0.1187
+  },
+  "untouched model, rank of the gold option": {
+   "top 1": [
+    1120,
+    2242
+   ],
+   "top 2": [
+    1422,
+    2242
+   ],
+   "top 3": [
+    1600,
+    2242
+   ],
+   "mean reciprocal rank": 0.6466
+  },
+  "per label: rows, answers given, of them right": {
+   "untouched": {
+    "bookflight": [
+     69,
+     149,
+     39
+    ],
+    "changeseatassignment": [
+     205,
+     154,
+     86
+    ],
+    "closinggreeting": [
+     66,
+     77,
+     52
+    ],
+    "confirmation": [
+     357,
+     420,
+     265
+    ],
+    "contentonly": [
+     717,
+     25,
+     25
+    ],
+    "getboardingpass": [
+     87,
+     285,
+     86
+    ],
+    "getseatinfo": [
+     33,
+     401,
+     31
+    ],
+    "openinggreeting": [
+     256,
+     291,
+     253
+    ],
+    "outofdomain": [
+     98,
+     1,
+     0
+    ],
+    "rejection": [
+     172,
+     129,
+     107
+    ],
+    "thankyou": [
+     182,
+     310,
+     175
+    ]
+   },
+   "untouched + offsets": {
+    "bookflight": [
+     69,
+     36,
+     28
+    ],
+    "changeseatassignment": [
+     205,
+     179,
+     114
+    ],
+    "closinggreeting": [
+     66,
+     38,
+     35
+    ],
+    "confirmation": [
+     357,
+     378,
+     271
+    ],
+    "contentonly": [
+     717,
+     874,
+     620
+    ],
+    "getboardingpass": [
+     87,
+     85,
+     67
+    ],
+    "getseatinfo": [
+     33,
+     14,
+     7
+    ],
+    "openinggreeting": [
+     256,
+     264,
+     252
+    ],
+    "outofdomain": [
+     98,
+     0,
+     0
+    ],
+    "rejection": [
+     172,
+     146,
+     114
+    ],
+    "thankyou": [
+     182,
+     228,
+     171
+    ]
+   },
+   "graft, seed 0": {
+    "bookflight": [
+     69,
+     78,
+     56
+    ],
+    "changeseatassignment": [
+     205,
+     167,
+     139
+    ],
+    "closinggreeting": [
+     66,
+     70,
+     59
+    ],
+    "confirmation": [
+     357,
+     370,
+     308
+    ],
+    "contentonly": [
+     717,
+     669,
+     654
+    ],
+    "getboardingpass": [
+     87,
+     105,
+     87
+    ],
+    "getseatinfo": [
+     33,
+     92,
+     25
+    ],
+    "openinggreeting": [
+     256,
+     265,
+     254
+    ],
+    "outofdomain": [
+     98,
+     26,
+     24
+    ],
+    "rejection": [
+     172,
+     161,
+     146
+    ],
+    "thankyou": [
+     182,
+     239,
+     173
+    ]
+   },
+   "bag of words": {
+    "bookflight": [
+     69,
+     59,
+     51
+    ],
+    "changeseatassignment": [
+     205,
+     206,
+     174
+    ],
+    "closinggreeting": [
+     66,
+     63,
+     59
+    ],
+    "confirmation": [
+     357,
+     363,
+     322
+    ],
+    "contentonly": [
+     717,
+     741,
+     699
+    ],
+    "getboardingpass": [
+     87,
+     89,
+     87
+    ],
+    "getseatinfo": [
+     33,
+     31,
+     15
+    ],
+    "openinggreeting": [
+     256,
+     260,
+     253
+    ],
+    "outofdomain": [
+     98,
+     76,
+     60
+    ],
+    "rejection": [
+     172,
+     160,
+     148
+    ],
+    "thankyou": [
+     182,
+     194,
+     163
+    ]
+   }
+  }
+ },
+ "far wordings": {
+  "rows": 708,
+  "labels that occur": [
+   "bookflight",
+   "closinggreeting",
+   "confirmation",
+   "openinggreeting",
+   "rejection",
+   "thankyou"
+  ],
+  "options shown per row": 11,
+  "correct of rows": {
+   "untouched": [
+    638,
+    708
+   ],
+   "same neurons erased": [
+    638,
+    708
+   ],
+   "graft, seed 0": [
+    620,
+    708
+   ],
+   "graft, seed 1": [
+    614,
+    708
+   ],
+   "graft, seed 2": [
+    622,
+    708
+   ],
+   "untouched + offsets": [
+    505,
+    708
+   ],
+   "graft, seed 0 + offsets": [
+    559,
+    708
+   ],
+   "bag of words": [
+    329,
+    708
+   ],
+   "bag of words, message only": [
+    275,
+    708
+   ]
+  },
+  "against untouched, points [95%]": {
+   "same neurons erased": [
+    0.0,
+    -0.6,
+    0.6
+   ],
+   "graft, seed 0": [
+    -2.5,
+    -4.2,
+    -1.0
+   ],
+   "graft, seed 1": [
+    -3.4,
+    -5.4,
+    -1.6
+   ],
+   "graft, seed 2": [
+    -2.3,
+    -4.2,
+    -0.4
+   ],
+   "untouched + offsets": [
+    -18.8,
+    -22.0,
+    -15.7
+   ],
+   "graft, seed 0 + offsets": [
+    -11.2,
+    -13.8,
+    -8.5
+   ],
+   "bag of words": [
+    -43.6,
+    -48.0,
+    -39.5
+   ],
+   "bag of words, message only": [
+    -51.3,
+    -55.2,
+    -47.2
+   ]
+  },
+  "graft seed 0 over offsets": [
+   16.2,
+   13.3,
+   19.4
+  ],
+  "share of wrong answers that are a label outside the six": {
+   "untouched": 0.257,
+   "same neurons erased": 0.286,
+   "graft, seed 0": 0.443,
+   "graft, seed 1": 0.532,
+   "graft, seed 2": 0.512,
+   "untouched + offsets": 0.852,
+   "graft, seed 0 + offsets": 0.792,
+   "bag of words": 0.52,
+   "bag of words, message only": 0.889
+  },
+  "correct of rows when only the six labels may be picked": {
+   "untouched": [
+    646,
+    708
+   ],
+   "untouched + offsets": [
+    637,
+    708
+   ],
+   "graft, seed 0": [
+    639,
+    708
+   ]
+  },
+  "mean recall over the six labels": {
+   "untouched": 0.8996,
+   "same neurons erased": 0.8997,
+   "graft, seed 0": 0.874,
+   "graft, seed 1": 0.8654,
+   "graft, seed 2": 0.877,
+   "untouched + offsets": 0.7121,
+   "graft, seed 0 + offsets": 0.7876,
+   "bag of words": 0.464,
+   "bag of words, message only": 0.3895
+  },
+  "recall by label": {
+   "untouched": {
+    "bookflight": 1.0,
+    "closinggreeting": 0.767,
+    "confirmation": 0.943,
+    "openinggreeting": 0.809,
+    "rejection": 0.905,
+    "thankyou": 0.974
+   },
+   "untouched + offsets": {
+    "bookflight": 0.839,
+    "closinggreeting": 0.397,
+    "confirmation": 0.748,
+    "openinggreeting": 0.67,
+    "rejection": 0.672,
+    "thankyou": 0.947
+   },
+   "graft, seed 0": {
+    "bookflight": 1.0,
+    "closinggreeting": 0.69,
+    "confirmation": 0.927,
+    "openinggreeting": 0.817,
+    "rejection": 0.836,
+    "thankyou": 0.974
+   }
+  }
+ },
+ "practice rows with the six far labels": {
+  "rows": 1102,
+  "correct of rows": {
+   "untouched": [
+    891,
+    1102
+   ],
+   "same neurons erased": [
+    890,
+    1102
+   ],
+   "graft, seed 0": [
+    996,
+    1102
+   ],
+   "graft, seed 1": [
+    990,
+    1102
+   ],
+   "graft, seed 2": [
+    994,
+    1102
+   ],
+   "untouched + offsets": [
+    871,
+    1102
+   ],
+   "graft, seed 0 + offsets": [
+    990,
+    1102
+   ],
+   "bag of words": [
+    996,
+    1102
+   ],
+   "bag of words, message only": [
+    999,
+    1102
+   ],
+   "table of train utterances": [
+    889,
+    1102
+   ],
+   "always the commonest label": [
+    0,
+    1102
+   ]
+  },
+  "against untouched, points [95%]": {
+   "same neurons erased": [
+    -0.1,
+    -0.3,
+    0.0
+   ],
+   "graft, seed 0": [
+    9.5,
+    7.4,
+    11.5
+   ],
+   "graft, seed 1": [
+    9.0,
+    7.0,
+    10.9
+   ],
+   "graft, seed 2": [
+    9.3,
+    7.3,
+    11.4
+   ],
+   "untouched + offsets": [
+    -1.8,
+    -3.4,
+    -0.3
+   ],
+   "graft, seed 0 + offsets": [
+    9.0,
+    6.6,
+    11.2
+   ],
+   "bag of words": [
+    9.5,
+    7.3,
+    11.9
+   ],
+   "bag of words, message only": [
+    9.8,
+    7.7,
+    12.0
+   ],
+   "table of train utterances": [
+    -0.2,
+    -3.1,
+    2.7
+   ],
+   "always the commonest label": [
+    -80.9,
+    -83.1,
+    -78.5
+   ]
+  },
+  "mean recall over the six labels": {
+   "untouched": 0.7779,
+   "same neurons erased": 0.7774,
+   "graft, seed 0": 0.8933,
+   "graft, seed 1": 0.8856,
+   "graft, seed 2": 0.8923,
+   "untouched + offsets": 0.7137,
+   "graft, seed 0 + offsets": 0.8738,
+   "bag of words": 0.8799,
+   "bag of words, message only": 0.8646,
+   "table of train utterances": 0.7371,
+   "always the commonest label": 0.0
+  },
+  "weighted to the far set's label frequencies, against untouched, points [95%]": {
+   "untouched + offsets": [
+    -6.5,
+    -9.2,
+    -3.8
+   ],
+   "graft, seed 0": [
+    11.7,
+    8.6,
+    15.0
+   ],
+   "bag of words": [
+    10.4,
+    7.1,
+    14.2
+   ]
+  }
+ },
+ "rows 800 to 1,200 by format": {
+  "standard": {
+   "correct of rows": {
+    "untouched": [
+     201,
+     400
+    ],
+    "untouched + offsets": [
+     292,
+     400
+    ],
+    "graft, seed 0": [
+     340,
+     400
+    ],
+    "graft, seed 1": [
+     336,
+     400
+    ],
+    "graft, seed 2": [
+     335,
+     400
+    ]
+   },
+   "graft over offsets, points [95%]": {
+    "graft, seed 0": [
+     12.0,
+     8.7,
+     15.4
+    ],
+    "graft, seed 1": [
+     11.0,
+     7.8,
+     14.2
+    ],
+    "graft, seed 2": [
+     10.8,
+     7.0,
+     14.3
+    ]
+   }
+  },
+  "format 5": {
+   "correct of rows": {
+    "untouched": [
+     193,
+     400
+    ],
+    "untouched + offsets": [
+     285,
+     400
+    ],
+    "graft, seed 0": [
+     322,
+     400
+    ],
+    "graft, seed 1": [
+     325,
+     400
+    ],
+    "graft, seed 2": [
+     312,
+     400
+    ]
+   },
+   "offsets against untouched, points [95%]": [
+    23.0,
+    17.7,
+    28.4
+   ],
+   "graft against untouched, points [95%]": {
+    "graft, seed 0": [
+     32.2,
+     27.7,
+     36.7
+    ],
+    "graft, seed 1": [
+     33.0,
+     28.5,
+     37.3
+    ],
+    "graft, seed 2": [
+     29.8,
+     25.1,
+     34.2
+    ]
+   },
+   "graft over offsets, points [95%]": {
+    "graft, seed 0": [
+     9.2,
+     5.5,
+     12.8
+    ],
+    "graft, seed 1": [
+     10.0,
+     6.3,
+     13.7
+    ],
+    "graft, seed 2": [
+     6.8,
+     3.2,
+     10.2
+    ]
+   }
+  },
+  "format 6": {
+   "correct of rows": {
+    "untouched": [
+     192,
+     400
+    ],
+    "untouched + offsets": [
+     270,
+     400
+    ],
+    "graft, seed 0": [
+     299,
+     400
+    ],
+    "graft, seed 1": [
+     310,
+     400
+    ],
+    "graft, seed 2": [
+     270,
+     400
+    ]
+   },
+   "offsets against untouched, points [95%]": [
+    19.5,
+    14.4,
+    24.6
+   ],
+   "graft against untouched, points [95%]": {
+    "graft, seed 0": [
+     26.8,
+     22.2,
+     31.2
+    ],
+    "graft, seed 1": [
+     29.5,
+     25.1,
+     34.0
+    ],
+    "graft, seed 2": [
+     19.5,
+     15.5,
+     23.3
+    ]
+   },
+   "graft over offsets, points [95%]": {
+    "graft, seed 0": [
+     7.2,
+     3.5,
+     10.7
+    ],
+    "graft, seed 1": [
+     10.0,
+     5.7,
+     14.0
+    ],
+    "graft, seed 2": [
+     0.0,
+     -4.9,
+     4.7
+    ]
+   }
+  }
+ },
+ "changed answers": {
+  "families never in the stay-silent rows": {
+   "rows": 300,
+   "graft, seed 0": {
+    "count": 0,
+    "upper bound": 0.0122
+   },
+   "graft, seed 1": {
+    "count": 0,
+    "upper bound": 0.0122
+   },
+   "graft, seed 2": {
+    "count": 1,
+    "upper bound": 0.0184
+   },
+   "same neurons erased": {
+    "count": 1,
+    "upper bound": 0.0184
+   }
+  },
+  "sibling domain 1": {
+   "rows": 124,
+   "graft, seed 0": {
+    "count": 7,
+    "upper bound": 0.1129
+   },
+   "graft, seed 1": {
+    "count": 4,
+    "upper bound": 0.0805
+   },
+   "graft, seed 2": {
+    "count": 4,
+    "upper bound": 0.0805
+   },
+   "same neurons erased": {
+    "count": 1,
+    "upper bound": 0.0441
+   }
+  },
+  "sibling domain 2": {
+   "rows": 150,
+   "graft, seed 0": {
+    "count": 2,
+    "upper bound": 0.0473
+   },
+   "graft, seed 1": {
+    "count": 2,
+    "upper bound": 0.0473
+   },
+   "graft, seed 2": {
+    "count": 2,
+    "upper bound": 0.0473
+   },
+   "same neurons erased": {
+    "count": 0,
+    "upper bound": 0.0243
+   }
+  },
+  "far wordings (CLINC, six shared intents)": {
+   "rows": 708,
+   "graft, seed 0": {
+    "count": 41,
+    "upper bound": 0.0777
+   },
+   "graft, seed 1": {
+    "count": 56,
+    "upper bound": 0.1015
+   },
+   "graft, seed 2": {
+    "count": 53,
+    "upper bound": 0.0968
+   },
+   "same neurons erased": {
+    "count": 4,
+    "upper bound": 0.0144
+   }
+  }
+ }
+}

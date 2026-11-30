@@ -1,0 +1,26 @@
+% Main results: both test halves, OOD, unrelated-answer drift. Numbers: paper_fixes/half_b_tables.py.
+\setlength{\tabcolsep}{3.4pt}\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method (equal 10k fit) & Params & Test A (2{,}180) & Test B (2{,}098) & OOD (708) & Unseen chg (r2w) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Controls and non-native baselines (excluded from native-weight bolding)}} \\
+Untouched model & 0 & 51.5 & 50.9 & 89.8 & 0.0\% (0.0\%) \\
+Bag of words (TF-IDF + LR) & -- & 90.0 & 91.7 & 46.5 & -- \\
+Bag of words +W & -- & 90.5 & 91.8 & 79.2 & -- \\
+Frozen side-head ($\theta\!=\!2.0$) & 12.3k$^\ddagger$ & 89.7 & -- & 83.3 & 0.0\% (0.0\%)$^*$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Dense backprop baselines merged into native weights (one untuned configuration, seed 0)}} \\
+Merged LoRA (b12, $r\!=\!14$) & 193.5k & 90.3 & -- & 72.7 & 4.7\% (1.3\%) \\
+Ret.-LoRA (b12, $r\!=\!14$)$^\S$ & 193.5k & 90.1 & 90.9 & 86.7 & 1.3\% (0.0\%) \\
+Ret.-LoRA +W (b12, $r\!=\!14$) & 193.5k & 89.9 & \textbf{91.0} & \textbf{90.4} & 5.0\% (2.0\%) \\
+Ret.-LoRA (b12--13, $r\!=\!17$) & 470.0k & \textbf{90.4} & -- & 87.0 & 2.7\% (1.0\%) \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Offline dormant-neuron grafts (64 neurons, 3-seed means)}} \\
+1-block MSE (b12) & 196.6k & 85.8$_{\pm0.3}$ & 87.0$_{\pm0.3}$ & 87.3$_{\pm0.4}$ & 0.3\% (0.0\%) \\
+1-block MSE (b13) & 196.6k & 88.0$_{\pm0.4}$ & 89.2$_{\pm0.4}$ & 83.8$_{\pm1.4}$ & 0.4\% (0.0\%) \\
+\textbf{Distill-Graft (b12)} & 196.6k & 88.0$_{\pm0.2}$ & 89.6$_{\pm0.1}$ & 86.1$_{\pm1.2}$ & 0.3\% (0.0\%) \\
+\textbf{Distill-Graft (b13)} & 196.6k & \underline{89.1}$_{\pm0.3}$ & 90.2$_{\pm0.2}$ & 85.7$_{\pm2.8}$ & 1.0\% (0.3\%) \\
+\textbf{Distill-Graft +W (b12)} & 196.6k & 88.1$_{\pm0.2}$ & 89.4$_{\pm0.2}$ & 88.3$_{\pm1.1}$ & \textbf{0.2\% (0.0\%)} \\
+\textbf{Distill-Graft +W (b13)} & 196.6k & \underline{89.1}$_{\pm0.1}$ & \underline{90.3}$_{\pm0.1}$ & \underline{88.5}$_{\pm1.3}$ & 0.3\% (0.2\%) \\
+\bottomrule
+\end{tabular}

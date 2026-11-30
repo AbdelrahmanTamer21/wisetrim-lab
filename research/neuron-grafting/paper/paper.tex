@@ -1,0 +1,508 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{flafter}
+\usepackage[section]{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=graft,urlcolor=graft]{hyperref}
+
+\definecolor{graft}{HTML}{2B6CB0}
+\definecolor{write}{HTML}{C05621}
+\definecolor{quiet}{HTML}{4A5568}
+
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\renewcommand{\arraystretch}{1.10}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\newcounter{alg}
+
+\title{\textbf{Grafting Reversible Classification Skills into\\[1mm] Dormant Neurons of Compact Language Models}}
+\author{Abdelrahman Tamer}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Teaching a compact language model a new classification convention means fine-tuning, a routed adapter, or an external classifier.
+We study \emph{neuron grafting}: fitting a small skill circuit offline on cached activations and writing it over dormant SwiGLU neurons, with no backbone gradient updates, added parameters, or runtime hooks.
+\textsc{Distill-Graft} constrains a 64-neuron single-block graft to the span of class steering vectors, offsets its gates at initialization, and distills a linear probe.
+On an option-tuned 0.8B checkpoint with 10k MultiDoGO airline rows, it raises test accuracy from 51.2\% to 88.8\% at block~12 and 89.7\% at block~13 (plain MSE grafting: 86.4\% and 88.5\%) and changes 1--3 of 300 unrelated-task answers.
+A second half of the test conversations, which earlier methods had already scored, was scored once with recipes frozen and seven point predictions written first; all seven held (block~13: 90.2\% there, 89.1\% on the development half).
+Adding 275 written wordings to the fit rows raises out-of-distribution (OOD) accuracy from 85.7\% to 88.5\% on a development set (untouched: 89.8\%; block-12 MSE grafting with the wordings, earlier run: 88.0\%), with test accuracy within 0.2 points.
+Baselines stay ahead on accuracy: KL-retention LoRA by 0.8 test points and, given the same wordings, by 1.9 OOD points while changing 15 of 300 unrelated-task answers against 1 (one LoRA seed); a TF-IDF classifier by 1.1--1.4 test points, while trailing by 9--39 OOD points.
+On three public checkpoints \textsc{Distill-Graft} beats MSE grafting each time, but LoRA leads it by 9.5--10.9 test points on \texttt{Llama-3.2-1B} and, on the main checkpoint, automates 2--5$\times$ more traffic at a dev-set 95\%-precision threshold.
+Three separately fitted skills share one MLP layer in disjoint slots and are each removable by restoring archived weights, at a 6--8 point OOD cost relative to one skill.
+All OOD sets were development-visible.
+\end{abstract}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.84\textwidth}{!}{\input{fig_concept}}
+\caption{\textbf{Single-block neuron grafting.} (a) Target mid-depth MLP, (b) replacing 64 lowest-energy dormant neurons out of 3{,}584 (0.026\% on 0.8B; archived for bit-exact reversal), and (c) offline training target ($v_{y}$ on task answers, $0$ on stay-silent inputs).}
+\label{fig:concept}
+\end{figure}
+
+% ==============================================================================
+\section{Introduction}
+
+Serving many classification tasks from one compact language model (0.8B--1.5B) keeps production simple, but teaching that model a new labeling convention is awkward.
+Stacked merged LoRAs \citep{hu2021lora} share the same projections, so skills interact and behavior on other tasks can shift; unmerged adapters keep skills separate but need adapter selection at serving time; standalone classifiers are cheap but do not inherit the base model's robustness to wording shift.
+
+\emph{Neuron grafting} takes a different route: fit a compact skill circuit offline from cached activations and paste it over a few dozen dormant SwiGLU MLP neurons (Figure~\ref{fig:concept}) \citep{voita2023dead,takehi2026sparks,quintero2026write,skianis2026}.
+A graft adds no parameters and needs no runtime hook or router, and each skill can be removed on its own.
+
+We attribute the shortfall of plain MSE grafting to three weaknesses: unconstrained output projections leak noise orthogonal to the steering targets into the residual stream, bias-free SwiGLU gates drift open off-task, and hard one-hot targets under strong silence penalties shrink outputs on ambiguous inputs.
+On 10k MultiDoGO airline intents \citep{peskov2019multidogo}, MSE grafting trails an equal-data linear side-head by 1.7--3.9 test points.
+
+We address these across four checkpoints from the Qwen and Llama families and three dialogue domains:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+  \item \textbf{\textsc{Distill-Graft} (Section~\ref{sec:distill}).} An output-subspace constraint, a gate offset, and probe distillation raise test accuracy over MSE grafting in all six evaluated settings: by 1.1--4.3 points in five, and by 60 on \texttt{Llama-3.2-1B}, where MSE grafting collapses.
+  \item \textbf{A one-shot check and wording augmentation (Section~\ref{sec:rq1}).} A second half of the test conversations, already scored by earlier methods, was scored once with these recipes, after they were frozen and seven point predictions written; all seven held. Adding 275 written wordings raises OOD accuracy by 2.2--2.8 points on a development set, with test accuracy within 0.2 points. A two-block variant, the Residual Cascade, is in Appendix~\ref{app:cascade}.
+  \item \textbf{Composition and honest baselines (Sections~\ref{sec:rq1}, \ref{sec:rq4}).} Three separately fitted skills co-reside in 192 disjoint slots of one layer and are removed independently, at a 6--8 point OOD cost; we report where LoRA and a bag-of-words classifier remain better.
+\end{enumerate}
+
+% ==============================================================================
+\section{Problem Formulation and Method}
+\label{sec:method}
+
+We target bias-free SwiGLU MLPs in four checkpoints (0.8B--1.54B; full specs and hyperparameters in Appendix~\ref{app:setup}).
+In decoder block~$b$, MLP unit~$i$ maps post-norm input $x \in \mathbb{R}^d$ to
+\begin{equation}
+  f_i(x) = \mathrm{SiLU}(g_i^\top x)\,(u_i^\top x)\, d_i, \qquad g_i, u_i, d_i \in \mathbb{R}^d,
+  \label{eq:swiglu}
+\end{equation}
+adding $\sum_i f_i(x)$ into the residual stream.
+Classification prompts present shuffled lettered options (\texttt{A}--\texttt{Z}), and predictions take the argmax over option-letter logits at the final token.
+
+\subsection{Setup and Baseline Single-Block MSE Grafting}
+\label{sec:baseline}
+
+Writing a $K$-class skill into $N\!=\!64$ dormant neurons ($3Nd$ weights, 0.019--0.032\% of the model) proceeds in three offline steps with no gradient updates to the backbone.
+First, keeping all model weights frozen, we optimize one norm-capped steering vector $v_c \in \mathbb{R}^d$ per class ($\|v_c\|_2 \le 0.6\,\mathbb{E}[\|h_b\|_2]$) via input gradients through the frozen tail blocks $b\!+\!1\dots L$ on 20--30 rows per class ($\sim$0.7--1.0~PFLOPs; Appendix~\ref{app:setup}) and stack them into $D_b \in \mathbb{R}^{K\times d}$; manual injection verifies 90.7--100\% steering ceilings across all four checkpoints (Appendix~\ref{app:setup}).
+All subsequent 10k-row activation-space fitting uses zero backbone backpropagation.
+
+Second, we cache block-$b$ task activations $X_{\text{task}} \in \mathbb{R}^{n_{\text{task}}\times d}$ and stay-silent inputs $X_{\text{neg}}$ (non-answer tokens and non-target training prompts).
+Normalizing inputs by the RMS $s = \sqrt{\frac{1}{n_{\text{task}} d}\|X_{\text{task}}\|_F^2}$ ($\tilde{x}\!=\!x/s$) and writing $F_\Theta(\tilde{x}) = \sum_{i=1}^N f_i(\tilde{x})$ with row matrices $G, U \in \mathbb{R}^{N\times d}$ and mean target norm $\bar{v} = \mathbb{E}[\|v_{y_j}\|_2]$, baseline MSE grafting minimizes
+\begin{equation}
+  \mathcal{L}_{\text{MSE}}(\Theta) = \mathbb{E}_j\!\left[\frac{\|F_\Theta(\tilde{x}_j) - v_{y_j}\|_2^2}{\bar{v}^2}\right]
+  + \lambda\,\mathbb{E}_{z \in X_{\text{neg}}}\!\left[\frac{\|F_\Theta(\tilde{z})\|_2^2}{\bar{v}^2}\right]
+  \label{eq:graft_mse}
+\end{equation}
+with $\lambda\!=\!10$.
+Finally, we rescale trained input weights $(G/s, U/s)$ back to raw activation scale, overwrite the $N$ lowest-energy neurons ($\mathbb{E}[\|f_i(x)\|_2^2]$), and archive original slices for bit-exact reversal.
+
+\subsection{Single-Block \texorpdfstring{\textsc{Distill-Graft}}{Distill-Graft}}
+\label{sec:distill}
+
+\textsc{Distill-Graft} targets all three weaknesses inside the same 64 neurons:
+
+\textbf{Output subspace.}
+We compute the reduced QR basis $Q \in \mathbb{R}^{d\times r}$ ($Q^\top Q = I_r$; $r\!=\!K$, assuming $D_b$ has full row rank) of $D_b^\top$ and factor $W_{\text{down}} = Q B$ ($B \in \mathbb{R}^{r\times N}$).
+Every fitted output then lies in $\operatorname{span}(D_b)$.
+
+\textbf{Gate offset and regularization.}
+Because SwiGLU lacks additive biases, we solve the ridge direction $w_{\text{bias}}$ satisfying $w_{\text{bias}}^\top \tilde{x} \approx 1$ across $\tilde{X}_{\text{task}} \cup \tilde{X}_{\text{neg}}$ (Appendix~\ref{app:setup}) and initialize $g_i \leftarrow g_i - w_{\text{bias}}$ so gate pre-activations start about one unit lower there.
+Training adds ReLU gate silencing on $X_{\text{neg}}$ ($\gamma_{\text{gate}}\!=\!0.05$) and AdamW weight decay on $(G, U)$.
+
+\textbf{Soft-target distillation.}
+We fit an $\ell_2$-regularized logistic probe (inverse regularization strength $C_{\text{dist}}$) on standardized $(X_{\text{task}}, y)$ to produce soft targets $\tilde{v}_j = D_b^\top \mathrm{softmax}(\ell_j / \tau_{\text{dist}})$ with mean norm $\bar{v} = \mathbb{E}[\|\tilde{v}_j\|_2]$ and pseudo-labels $\tilde{y}_j = \arg\max_c \ell_{j,c}$.
+The probe is scored on its own fitting rows (main setting: 96.9\%, against 90.2\% out of fold by conversation), so 88.5\% of targets put over 0.99 on one class and 313 of 10{,}000 rows take the probe's label.
+Replacing Eq.~\eqref{eq:graft_mse}, we minimize
+\begin{equation}
+  \mathcal{L}_{\text{dist}}(\Theta) = \mathbb{E}_j\!\left[\frac{\|F_\Theta(\tilde{x}_j) - \tilde{v}_j\|_2^2}{\bar{v}^2}\right]
+    + 0.25\,\mathbb{E}_j\!\left[\mathrm{CE}_j\right]
+    + \lambda\,\mathbb{E}_z\!\left[\frac{\|F_\Theta(\tilde{z})\|_2^2}{\bar{v}^2}\right]
+    + \frac{\lambda\gamma_{\text{gate}}}{N}\,\mathbb{E}_z\!\left[\|\mathrm{ReLU}(G \tilde{z})\|_2^2\right],
+  \label{eq:distill}
+\end{equation}
+where $\mathrm{CE}_j = \mathrm{CE}(\hat{D}_b F_\Theta(\tilde{x}_j)/(0.25\bar{v}), \tilde{y}_j)$ is scaled projection cross-entropy against unit-norm rows $\hat{D}_b$ of $D_b$, followed by pasting $(G/s, U/s, QB)$ into the 64 dormant slots.
+
+\textbf{Wording augmentation (+W).}
+Optionally, 275 single-utterance wordings written for the task (25 per class, no dialogue history) are appended to the fit rows four times over; class vectors, stay-silent set, and slots stay as they are.
+Baselines marked +W are fitted on the same rows.
+
+% ==============================================================================
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Experimental Setup and Baselines}
+\label{sec:setup}
+
+We evaluate four research questions: native accuracy and compute frontier (\textbf{RQ1}), component ablations (\textbf{RQ2}), cross-architecture transfer (\textbf{RQ3}), and multi-skill co-residency and removal (\textbf{RQ4}).
+Our primary benchmark is 11-class MultiDoGO airline intent classification \citep{peskov2019multidogo} on a 0.8B option-choice-tuned Qwen3.5 checkpoint (\textbf{Decision-0.8B}, a private checkpoint), using strictly conversation-disjoint splits (10k train across 12 prompt formats, 2{,}242 dev, and 4{,}278 test rows in two halves by conversation: A, 2{,}180 rows, and B, 2{,}098 rows).
+
+We report: CLINC150 airline accuracy \citep{larson2019clinc} as OOD (708 dev, 192 sealed); accuracy on two unseen prompt formats (\texttt{fmt5}, \texttt{fmt6}; 400 rows each); 10-bin Expected Calibration Error (\textbf{ECE}); \textbf{selective automation}, the share of traffic above a dev-calibrated 95\%-precision confidence threshold \citep{geifman2017selective}; the share of 300 unrelated-task answers (from families never in $X_{\text{neg}}$) that change, or flip from right to wrong (\textbf{r2w}); and perplexity on $\sim$7k tokens of held-out English text.
+Baselines include TF-IDF + logistic regression bag-of-words (\textbf{BoW}), a frozen runtime side-head (a block-12 linear probe + gate that hard-replaces model option logits whenever its gate exceeds $\theta$, guarded by option-set schema filtering), 11 per-label logit offsets \citep{zhao2021calibrate}, and LoRA and KL Retention-LoRA at the same block with matched parameter counts (one untuned configuration, one seed).
+Grafts report means and standard deviations over 3 fit seeds; Appendix~\ref{app:setup} gives bootstrap intervals for single runs.
+Test half~A and both OOD sets were scored during method development; half~B was scored once with these recipes, after they were frozen and predictions written; other methods had scored it earlier (Appendix~\ref{app:setup}).
+
+% ------------------------------------------------------------------------------
+\subsection{RQ1: Native Accuracy, OOD Retention, and Compute Frontier}
+\label{sec:rq1}
+
+Table~\ref{tab:master} shows that, over both test halves, \textsc{Distill-Graft} comes within 0.8--1.7 points of a single untuned KL Retention-LoRA run using 0.026\% of weights.
+
+\begin{table}[htbp]
+\centering\small
+\input{tab_master}
+\caption{\textbf{Equal-data (10k) results on Decision-0.8B.} Test~A was scored during development, Test~B once with these recipes (``--'': not scored there). Graft rows are 3-seed means with seed standard deviation as subscripts; LoRA rows are one seed (per-run 95\% interval about $\pm$1.4 Test, $\pm$2.4--3.3 OOD). +W adds the 275 wordings to the fit rows four times over (1{,}100 rows); 36 of the 708 OOD messages share their text with one. Bold marks the best native-weight result per column, underline the best graft where that is a different row. Extended columns, the erased control, and label offsets are in Table~\ref{tab:master_full}. $^*$Schema filtering enforces 0.0\% unseen drift. $^\ddagger$External runtime head. $^\S$The whole row is the refit for the Test~B look; the original run scored 90.2\% on Test~A.}
+\label{tab:master}
+\end{table}
+
+\textbf{\textsc{Distill-Graft} adds test accuracy and approaches the external probe.}
+On half~A at block~12, \textsc{Distill-Graft} lifts test accuracy $+$2.2 points over MSE grafting to 88.0\%, raises bare unseen prompts (\texttt{fmt6}) by $+$11.2 points, and changes 1 of 300 unrelated-task answers, at a cost of 1.2 OOD points.
+At block~13 the gain over MSE is 1.2 points (89.1\% vs.\ 88.0\%), which puts it within 0.6 points of the frozen side-head (89.7\% at $\theta\!=\!2.0$; at $\theta\!=\!0.8$ the side-head reaches 90.2\% test and 78.4\% OOD, Table~\ref{tab:master_full}); its OOD accuracy (85.7\%) is 1.9 points [0.7, 3.0] above MSE's 83.8\% with seeds averaged, though its seeds span 82.5--87.6\%; it was not compared pairwise with the side-head (83.3\%).
+
+\textbf{The once-scored half: all seven predictions hold.}
+On half~B every trained method scores 0.8--1.7 points higher than on half~A.
+The grafts without +W keep their order; bag of words moves ahead of KL Retention-LoRA, and the +W rows for block~12 and for LoRA trade places with their unaugmented versions (gaps of 0.1--0.2 points).
+\textsc{Distill-Graft} is ahead of MSE grafting by 2.6 points at block~12 (95\% interval over conversations [1.8, 3.5]) and 1.0 at block~13 [0.4, 1.6]; KL Retention-LoRA is 1.3 points [0.3, 2.2] ahead of block-12 \textsc{Distill-Graft} and has a higher point estimate than block~13 (0.7 [$-$0.1, 1.5]); bag of words (91.7\%) is ahead of every graft.
+These are the seven point predictions written before the look, and all held; they were written knowing half~A, and other methods had scored half~B before (Appendix~\ref{app:setup}).
+
+\textbf{Wording augmentation raises OOD accuracy on the development set.}
+Without the wordings no single-block graft beats block-12 MSE grafting on OOD (87.3\%, level with KL Retention-LoRA's 86.7--87.0\%; Figure~\ref{fig:pareto}).
++W raises \textsc{Distill-Graft}'s OOD accuracy by 2.2 points at block~12 [0.8, 3.7] and 2.8 at block~13 [1.0, 4.7], to 88.3\% and 88.5\%; on the 672 OOD messages whose text is not one of the wordings the gains are 1.6 and 2.1.
+Test accuracy stays within 0.2 points (half~B: $-$0.2 [$-$0.7, 0.3] and $+$0.1 [$-$0.4, 0.6]) and 1 of 300 unrelated-task answers changes.
+Three cautions apply. The intervals resample conversations with the three seeds averaged, and per-seed OOD accuracy overlaps at block~13 (82.5--87.6\% without the wordings, 87.0--89.3\% with).
+The gain is read on the set that was used to adopt +W; on the 192-message sealed set it is 3.0 points at block~12 and 1.0 at block~13 (2.0 and $-$0.7 on the 182 messages that match no wording).
+And plain MSE grafting given the same wordings reaches 88.0\% OOD at block~12 in an earlier run (85.6\% on test half~A); no matched block-13 MSE arm was run, so the OOD level is not shown to need \textsc{Distill-Graft}.
+The same rows help the baselines more: KL Retention-LoRA reaches 90.4\% OOD, 1.9 points [0.4, 3.6] above block-13 \textsc{Distill-Graft} +W, while changing 5.0\% of unrelated-task answers against 0.3\%, and bag of words rises from 46.5\% to 79.2\%.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_pareto}
+\caption{\textbf{Test (half~A) vs.\ OOD accuracy on Decision-0.8B at equal 10k data (inset: zoom).} KL Retention-LoRA sits ahead of every graft in test accuracy and, given the wordings (+W), in OOD accuracy too; merged LoRA loses 17 OOD points and bag of words 43 (11 with the wordings).}
+\label{fig:pareto}
+\end{figure}
+
+\textbf{Where LoRA stays ahead, and where grafting is cheaper.}
+Merged LoRA without retention replay loses 17 OOD points (72.7\%).
+KL Retention-LoRA is 0.8 points [0.3, 1.5] and 1.7 points [0.9, 2.5] ahead of block-13 and block-12 \textsc{Distill-Graft} over both test halves, and automates far more traffic above a dev-calibrated 95\%-precision threshold (82.8--83.6\% dev / 61.3--61.4\% OOD, against 15.6--20.9\% / 26.4--32.6\% for \textsc{Distill-Graft}; Table~\ref{tab:master_full}).
+Grafting avoids backpropagation on the 10k fit rows (the class vectors still need about 1~PFLOP of it); not counting negative-activation caching for the graft or KL replay for LoRA, a first fit takes about half of LoRA's compute, and a refit with cached activations and fixed class vectors takes 27~s (Appendix~\ref{app:setup}).
+Its slots are disjoint, so skills can be removed one at a time (Section~\ref{sec:rq4}).
+
+% ------------------------------------------------------------------------------
+\FloatBarrier
+\subsection{RQ2: Component Ablations}
+\label{sec:rq2}
+
+Table~\ref{tab:ablation} ablates the components of \textsc{Distill-Graft}.
+
+\begin{table}[htbp]
+\centering\small
+\input{tab_ablation}
+\caption{\textbf{Ablations on equal 10k MultiDoGO data (Decision-0.8B, 3-seed means).} ``Reg.'' is the gate offset, gate silencing, and weight decay together.}
+\label{tab:ablation}
+\end{table}
+
+\textbf{Components trade accuracy against stability.}
+The QR output subspace alone lifts bare unseen prompts (\texttt{fmt6}) by $+$7.3 points with no OOD loss (87.5\%).
+Projection CE adds $+$1.6 test points, most of the total gain, and costs 1.8 OOD points.
+Soft targets add 0.6 test points and cost 1.2 OOD points relative to the regularized fit without them (87.4\% / 87.3\% $\to$ 88.0\% / 86.1\%).
+Regularization costs 0.2 test points (88.2\%$\to$88.0\%) and narrows the OOD seed range from 81.5--86.4\% to 85.2--87.4\%.
+
+% ------------------------------------------------------------------------------
+\subsection{RQ3: Cross-Architecture and Cross-Task Generalization}
+\label{sec:rq3}
+
+Table~\ref{tab:cross} applies \textsc{Distill-Graft} to three public checkpoints and a 19-class Finance domain.
+
+\begin{table}[htbp]
+\centering\small
+\input{tab_cross}
+\caption{\textbf{Three public checkpoints and a second task (grafts 3-seed).} Bolding marks the best native-weight result per panel (excluding BoW). The two-block Cascade rows are in Table~\ref{tab:cross_full}. Panel a uses the Table~\ref{tab:master} splits (bag of words there: 90.0\% test); panels b--d score 1{,}000-row dev and test sets. Extended 8-column results appear in Table~\ref{tab:cross_full} (Appendix~\ref{app:secondary}).}
+\label{tab:cross}
+\end{table}
+
+\textbf{\texttt{Llama-3.2-1B-Instruct}: a large gain from a weak base, still behind LoRA.}
+Starting below chance (8.2\%), MSE grafting stays near untouched on 2 of 3 seeds (16.5\% mean), whereas \textsc{Distill-Graft} reaches 76.7\% (the two-block variant of Appendix~\ref{app:cascade}: 79.7--80.4\%); raw-text PPL is unchanged (11.73 $\to$ 11.75).
+Both remain behind KL Ret.-LoRA (86.2\% test / 40.8\% OOD), merged LoRA (87.6\% / 69.9\%), and bag-of-words (89.8\% / 46.2\%); the two LoRAs change 15.7\% and 61.7\% of unrelated-task answers, \textsc{Distill-Graft} 2.0\%.
+On all three public checkpoints bag-of-words is more accurate in-domain than every graft (89.8--90.0\% against at most 84.8\%) and, except on \texttt{Qwen2.5-1.5B}, more accurate OOD as well (46.2--46.5\% against at most 40.0\%). \textsc{Distill-Graft} raises Llama's OOD accuracy from 12.4\% to 29.8\% and leaves the two Qwen bases within 1.4 points of untouched, so on a base that is weak OOD it stays below a bag-of-words classifier.
+
+\textbf{Larger base, second task, and a boundary.}
+On \texttt{Qwen2.5-1.5B-Instruct}, \textsc{Distill-Graft} reaches 72.8\% test with OOD at the untouched level.
+On 19-class Finance (Decision-0.8B), \textsc{Distill-Graft} keeps OOD within 0.8 points of the untouched model (94.7\% vs.\ 95.5\%; bag-of-words: 46.7\%).
+Chance-level \texttt{SmolLM2-360M-Instruct} (8.1\% test) does not respond to either graft (at most 10.4\%), and \textsc{Distill-Graft} changes 41--49\% of its unrelated-task answers.
+
+% ------------------------------------------------------------------------------
+\subsection{RQ4: Multi-Skill Co-Residency and Per-Skill Removal}
+\label{sec:rq4}
+
+Because each \textsc{Distill-Graft} uses only 64 dormant slots, we pack three separately fitted skills---Airline (11 classes), Finance (19), and FastFood (14)---into 192 disjoint block-12 slots (0.078\% of weights) with no joint retraining, across 3 seeds (Table~\ref{tab:compose}).
+Each skill's $X_{\text{neg}}$ includes 150--200 sibling-domain prompts; for Finance, 45 of these unlabeled stay-silent prompts are among the 1{,}000 FastFood test rows, so FastFood scores in Finance-containing states are not strictly held out.
+
+\begin{table}[htbp]
+\centering\small
+\input{tab_compose}
+\caption{\textbf{Three co-resident skills in block~12 (Decision-0.8B, 3-seed means).} Three separately fitted 64-neuron \textsc{Distill-Graft} circuits pack into 192 disjoint slots with no joint retraining; restoring archived slices removes each one bit-exactly. $^\S$FastFood test shares 45 unlabeled rows with Finance's stay-silent pool (see text). Finance-alone differs by 0.1 pt from Table~\ref{tab:cross}d due to slot indices (64--127).}
+\label{tab:compose}
+\end{table}
+
+With all three grafts in place, Airline (87.1\%) and Finance (85.8\%) stay within 1 point of each skill alone; FastFood scores 84.4\% (84.3\% alone), or at worst 83.7\% on its 955 unexposed test rows.
+Restoring archived slices removes FastFood ($3\!\to\!2$) and then Finance ($2\!\to\!1$) with $\max|\Delta W|\!=\!0$ across \texttt{gate\_proj}, \texttt{up\_proj}, and \texttt{down\_proj} on every seed; this restores the weights exactly but does not erase what the remaining skills learned from the removed domain's stay-silent prompts.
+Stacking $1\!\to\!2\!\to\!3$ skills in one block lowers Airline OOD (86.1\%$\to$79.7\%; untouched 89.8\%) and Finance OOD (94.6\%$\to$86.9\%; untouched 95.5\%) and raises unseen drift (0.3\%$\to$3.6\%); a fourth skill and other blocks were not tested.
+
+% ==============================================================================
+\section{Related Work}
+
+\textbf{Internal representations and activation steering.}
+Intermediate transformer states often encode task signal that final logits under-express \citep{burns2022ccs,orgad2024know,park2025hidden}, though control tasks remain essential to rule out probe memorization \citep{hewitt2019control}, and static logit calibration \citep{zhao2021calibrate,fei2023domain,zhou2023batch,zheng2023pride} fails under label shift \citep{lipton2018labelshift}.
+Rather than adding runtime hooks for conditional activation steering \citep{subramani2022steering,wu2024reft,cast2024}, neuron grafting compiles conditional steering directly into native MLP weights with zero inference overhead.
+
+\textbf{Weight editing, dormant capacity, and weight-space programming.}
+In MLP editing, ROME and MEMIT perform closed-form factual updates \citep{geva2021kv,meng2022rome,meng2023memit}, while Transformer-Patcher, CaliNet, GRACE, and NeuralDB add neurons or external memory \citep{huang2023tpatcher,dong2022calinet,hartvigsen2023grace,fei2025neuraldb}.
+Instead of adding parameters, dense LoRA updates \citep{hu2021lora}, or sparse fine-tune transplantation \citep{panigrahi2023skill}, we repurpose dormant MLP capacity \citep{voita2023dead,sokar2023dormant,mallya2018packnet}.
+Among concurrent weight-space programming studies \citep{takehi2026sparks,hu2026exploring,kolpona2026,scalpel2026,quintero2026write,skianis2026,lora2026spatial}, \citet{skianis2026} write into near-silent units and highlight format fragility.
+
+% ==============================================================================
+\section{Discussion and Limitations}
+
+\textbf{Scope.}
+All evaluations are lettered option-choice classification on 0.8B--1.54B checkpoints (plus one 360M boundary check), and the main results use a single option-tuned checkpoint; open-ended generation and larger models are untested.
+On half~B the seven point predictions held with recipes frozen beforehand, but the check is limited: the predictions were written knowing half~A; half~B was not untouched, since earlier methods (two of them fitted with the same wordings) and one audit of the grafts had scored test rows; both OOD sets were visible during development and no unopened one remained; and the public-checkpoint, Finance, and multi-skill results have no such second half (Appendix~\ref{app:setup}).
+Grafting needs a base that already binds option letters, and on a base that is weak OOD it stays below a bag-of-words classifier there.
+
+\textbf{Against LoRA and simpler baselines.}
+KL Retention-LoRA, run as one untuned configuration and seed, is ahead in test accuracy (0.8--1.7 points on Decision-0.8B, 9.5 on \texttt{Llama-3.2-1B}) and in coverage above a dev-calibrated 95\%-precision threshold ($2$--$5\times$ over \textsc{Distill-Graft}); given the same wordings it is also 1.9 OOD points ahead, while changing 15 of 300 unrelated-task answers against 1 (one seed). Bag-of-words is more accurate in-domain in every setting.
+What grafting offers in return is disjoint slots, so co-resident skills share no weights and each is removed by restoring its own slice, and a cheap refit.
+
+\textbf{Reproducibility and impact.}
+Grafts report 3-seed means on conversation-disjoint splits; hyperparameters, checkpoint revisions, and protocol disclosures are in Appendix~\ref{app:setup}.
+Code, the result files behind every table, the 275 wordings, and the dated predictions are at \url{https://github.com/AbdelrahmanTamer21/wisetrim-lab}; the Decision-0.8B weights are not released.
+Small weight edits could implant undisclosed behaviors if checkpoint provenance is not verified.
+
+% ==============================================================================
+\section{Conclusion}
+
+Neuron grafting writes classification skills into dormant SwiGLU neurons and removes them one skill at a time.
+\textsc{Distill-Graft} improves test accuracy over MSE grafting in all six settings and comes within 0.8--1.7 test points of a single untuned KL Retention-LoRA run on Decision-0.8B; seven point predictions for a second half of the test conversations, scored once with these recipes, held. LoRA remains more accurate and far better at high-confidence coverage, and the OOD sets were visible during development.
+
+\FloatBarrier
+{\small\raggedright
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+% ==============================================================================
+\clearpage
+\appendix
+
+\section{Hyperparameters, Protocol, FLOPs, and Disclosures}
+\label{app:setup}
+
+\paragraph{Checkpoints and steering ceilings.}
+We evaluate four bias-free SwiGLU checkpoints:
+(1) \textbf{Decision-0.8B} (24-block Qwen3.5 hybrid: 18 gated-delta-net + 6 full-attention blocks, $d\!=\!1{,}024$, $d_{\text{ff}}\!=\!3{,}584$, 752M weights; option-choice fine-tuned checkpoint, not publicly released);
+(2) the public base \textbf{\texttt{Qwen/Qwen3.5-0.8B}} (rev.\ \texttt{2fc06364}) \citep{qwen35_2026};
+(3) \textbf{\texttt{Llama-3.2-1B-Instruct}} (16-block full-attention, $d\!=\!2{,}048$, $d_{\text{ff}}\!=\!8{,}192$, 1.24B, rev.\ \texttt{5a8abab4}) \citep{llama32_2024}; and
+(4) \textbf{\texttt{Qwen/Qwen2.5-1.5B-Instruct}} (28-block full-attention, $d\!=\!1{,}536$, $d_{\text{ff}}\!=\!8{,}960$, 1.54B, rev.\ \texttt{989aa798}) \citep{qwen25_2025}; plus \texttt{SmolLM2-360M-Instruct} \citep{smollm2_2025} as a negative boundary check.
+Manual full-amplitude steering ceilings on held dev rows are: Decision-0.8B 96.7\% (b12) / 99.2\% (b13); \texttt{Qwen3.5-0.8B} 100.0\% / 100.0\%; \texttt{Llama-3.2-1B} 99.0\% (b8) / 98.7\% (b9); \texttt{Qwen2.5-1.5B} 90.7\% (b14) / 91.3\% (b15).
+
+\paragraph{Splits and negative pools.}
+Stay-silent sets $X_{\text{neg}}$ combine non-answer prompt tokens and training-split non-target prompts, disjoint from each skill's own test, OOD, sealed, and unseen-family splits (the one cross-skill overlap is noted in Section~\ref{sec:rq4}): 49.5--54.0k rows for 10k Airline, 11.95k for Finance, 12.1k for FastFood, and 11.2k for 5k public models.
+The 300-row \texttt{unseen\_300} benchmark spans four families never in $X_{\text{neg}}$: ContractNLI ($n\!=\!181$), iSarcasmEval ($n\!=\!93$), 4-way MCQA ($n\!=\!13$), and BIG-Bench temporal sequences ($n\!=\!13$).
+Held-out raw text perplexity evaluates next-token cross-entropy on 60 unique raw English texts from unseen families (6{,}797 tokens on \texttt{Llama-3.2-1B}, 6{,}811 on \texttt{Qwen2.5-1.5B}; 68 texts / 7{,}189 tokens on Decision-0.8B) with no option-choice wrapper.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Component & Hyperparameters and Optimization Settings \\
+\midrule
+Steering vectors ($D_b$) & 8 passes / 25--30 rows per class (Airline, FastFood); 6 passes / 20 rows (Finance); norm cap $0.6\,\mathbb{E}[\|h_b\|_2]$. \\
+Single-block MSE / \textsc{Distill-Graft} & $N\!=\!64$, $\lambda\!=\!10$, 3{,}000 Adam/AdamW steps, lr $3\!\times\!10^{-3}$ (cosine), batch 2{,}048/4{,}096 pos/neg (\texttt{bf16} $X_{\text{neg}}$), wd $10^{-2}$ on $(G, U)$, $\gamma_{\text{gate}}\!=\!0.05$, $C_{\text{dist}}\!=\!0.05$, $\tau_{\text{dist}}\!=\!0.35$; ridge $w_{\text{bias}}$ reg.\ $10^{-3}\bar{\sigma}^2$ (strided subsample, 9{,}096 rows for the 10k fit). \\
+Residual Cascade & $m\!=\!2{,}000$ (Decision-0.8B) or $2{,}500$ (public), $\delta\!=\!0.25\,s_{b+1}$ on 32 held rows; Stage~1: \texttt{lstsq} $w_{\text{bias}}$, $C_g\!=\!0.2$, $C\!=\!0.02$ (or $C\!=\!0.05$ w/ Eq.~\eqref{eq:fold} folding), $\alpha_g\!=\!3.5$, $\rho\!=\!0.04$, $\rho_g\!=\!0.20$ ($24$--$40$ units); Stage~2: 128 units, 30k synth logits, $[0.8, 1.2]$ jitter, $\tau\!=\!0.10$, 16k dead-zone noise ($\sigma_{\text{lo}}\!=\!\max(z_{\text{emp}}, \min(0.03, 0.15 z_{\text{sig}}))$, $\sigma_{\text{hi}}\!=\!\max(2 z_{\text{emp}}, \min(0.15, 0.50 z_{\text{sig}}))$), $80\times$ weight, 3{,}000 AdamW steps (lr $0.015$, wd $10^{-4}$, batch 512/256). Decision-0.8B Airline uses Safe $(\theta\!=\!2.0, \alpha\!=\!1.08)$ and Bal $(\theta\!=\!0.8, \alpha\!=\!1.35)$; other panels calibrate $\theta$ from training quantiles. \\
+LoRA / Ret.-LoRA & Decision-0.8B: $r\!=\!14$ b12 (193.5k) or $r\!=\!17$ b12--13 (470.0k), 1 epoch / 10k rows, KL weight 2.0. Public \texttt{Llama-3.2-1B}: $r\!=\!13$ b8 (399.4k), 1 epoch / 5k rows, KL weight 2.0. \\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{Summary of hyperparameters across all grafting and LoRA runs.}}
+\label{tab:hparams}
+\end{table}
+
+\paragraph{Evaluation protocol and hyperparameter selection.}
+All splits are by conversation.
+The held-out airline test conversations form two halves: A (2{,}180 rows, 257 conversations) and B (2{,}098 rows, 257 conversations).
+The baseline MSE recipe was fixed on dev rows before its single look (predictions written first, unregistered) at half~A and at the 192-message ``sealed'' CLINC150 set (both opened earlier, several times, for other methods).
+\textsc{Distill-Graft} and the Cascade were developed afterwards over several rounds in which dev, half~A, and both OOD sets were scored each time; for these two methods the half-A, OOD, and sealed columns are therefore development-visible.
+Hyperparameters (Table~\ref{tab:hparams}) were set by hand over a small number of configurations on Decision-0.8B Airline, with no automated search, and carried to the other checkpoints and tasks with the differences the table lists; Cascade thresholds $\theta$ there come from training-row quantiles.
+Each LoRA baseline is one configuration (rank matched to graft parameter count, learning rate $8\times10^{-4}$, one epoch, KL weight 2.0) without tuning.
+
+\paragraph{The one look at half~B.}
+Before half~B was scored, the recipe of every row with a Test~B entry was frozen and seven point predictions were written: the untouched model at 49--54\%; \textsc{Distill-Graft} within 2 points of its half-A score at both blocks, and ahead of MSE grafting by at least 1 point at block~12 and 0.3 at block~13; KL Retention-LoRA 1--4 points ahead of block-12 \textsc{Distill-Graft}; bag of words ahead of every graft; Cascade-Safe below block-12 \textsc{Distill-Graft} and Cascade-Bal within 1.5 points of it; +W within 1 point of the same graft without it.
+The grafts and LoRA were then refitted (block-12 MSE reuses its stored weights) and checked on the open sets: the single-block grafts without +W and bag of words reproduce their dev, half-A, and OOD figures exactly; the block-12 +W refit gives 88.3\% OOD against 89.0\% in its earlier run; KL Retention-LoRA 90.1\% against 90.2\% on half~A; the Cascade means within 0.5 dev points.
+The graft and LoRA weight files were hashed, and half~B was scored once.
+All seven predictions held; they were written knowing half~A, so they test whether its gaps repeat.
++W was adopted by a rule written before the refit, with the earlier block-12 +W result known (at least 1.5 OOD points on the 672 messages whose text is not a wording, dev within 1 point: $-$0.6 and $-$0.3 without the 74 of 2{,}242 dev rows that share a wording's text); the block-13 +W graft was first fitted in this round.
+Three limits apply: the whole test file had been scored earlier by other methods, twice by a probe layer fitted with the same 275 wordings, and an earlier audit scored grafts and the Cascade on 500 test rows whose selection was not recorded, so half~B is not untouched and our run ledger marks the look exploratory rather than sealed; 36 of 708 OOD and 10 of 192 sealed messages share their text with a wording (49 and 13 ignoring punctuation), as do 97 and 93 rows of test halves A and B; and no part of the OOD sets was kept unopened.
+
+\paragraph{Statistics.}
+Graft rows are means over 3 seeds, which change the fit's initialization and sampling while model and data stay fixed; $\pm$ is the sample standard deviation over seeds.
+Per-run 95\% intervals are percentile bootstrap intervals over conversations (2{,}000 resamples): about $\pm$1.4 points on test and $\pm$2.4--3.3 on OOD for Decision-0.8B.
+Differences between two methods are paired: per-row hits are averaged over seeds, differenced, and resampled by conversation (2{,}000 resamples); bracketed intervals in Section~\ref{sec:rq1} are these. They condition on the fitted seeds (three per graft, one per LoRA) and include neither fit-seed nor method-selection variance.
+
+\paragraph{Compute.}
+All runs used one Apple M5 laptop (24~GB unified memory, PyTorch MPS backend).
+On Decision-0.8B, caching block-12 activations for the 10k fit rows took 950~s, optimizing $D_{12}$ 890~s, and a 64-neuron fit 27~s; the three LoRA runs took 2{,}583--4{,}370~s each.
+The runs behind the reported tables total about 12 hours; earlier exploratory runs are not counted.
+
+\paragraph{Assets and licenses.}
+Data: MultiDoGO \citep{peskov2019multidogo} (CDLA-Permissive), CLINC150 \citep{larson2019clinc} (CC~BY~3.0), ContractNLI \citep{koreeda2021contractnli} (CC~BY~4.0), iSarcasmEval \citep{abufarha2022isarcasmeval} (MIT), and BIG-bench \citep{srivastava2023bigbench} (Apache-2.0).
+Models: Qwen3.5-0.8B, Qwen2.5-1.5B-Instruct, and SmolLM2-360M-Instruct (Apache-2.0); Llama-3.2-1B-Instruct (Llama~3.2 Community License).
+All evaluation data are public English benchmarks. The 275 wordings of Section~\ref{sec:distill} were written for this work (25 per class, no dialogue history) and are used only as fit rows.
+
+\paragraph{FLOPs estimate and protocol disclosures.}
+At $\sim$175 tokens per prompt, one full forward pass of Decision-0.8B costs $\sim$0.263~TFLOPs ($2\times 752\text{M}\times 175$), so a half-depth forward over $10{,}000$ prompts costs $\sim$1.32~PFLOPs; we count a forward-plus-backward pass as $3\times$ a forward pass.
+\emph{Graft first fit:} half-depth activation caching (1.32~PF), plus $D_{12}$ optimization (8 passes over 330 rows through the frozen second half, $8\times330\times3\times0.132$~TF $\approx$ 1.04~PF), plus 3{,}000 fit steps on 64 neurons ($3{,}000 \times 6 \times 6{,}144 \times 3 \times 64 \times 1{,}024 \approx 21.7$~TF) gives $\sim$2.4~PF; non-target $X_{\text{neg}}$ activations are cached once per base model and not counted.
+\emph{Graft refit} on cached activations with fixed $D_{12}$ costs only the 21.7~TF fit (27~s).
+\emph{Block-12 LoRA} with a cached frozen prefix costs 1.32~PF plus second-half forward/backward ($3\times 1.32 \approx 3.95$~PF): $\sim$5.3~PF for a first fit ($2.2\times$) and 3.95~PF per refit ($\sim$180$\times$).
+KL replay adds further forward and backward passes that we do not estimate.
+\emph{Disclosure:}
+On Decision-0.8B, LoRA's KL replay pool included 56 rows overlapping \texttt{ret0\_dev}; we therefore evaluate retention on splits that share no row with that pool (\texttt{unseen\_300}, \texttt{clinc\_dev\_708}, \texttt{novel\_seal\_192}, \texttt{ret0\_seal\_181}, \texttt{ret1\_seal\_159}, \texttt{clinc\_fin\_300}).
+
+% ==============================================================================
+\FloatBarrier
+\section{Extended Tables and Secondary Analyses}
+\label{app:secondary}
+
+Tables~\ref{tab:master_full} and~\ref{tab:cross_full} give the extended results.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tab_master_full}}
+\caption{\textbf{Extended main results on Decision-0.8B (equal 10k).} $^\P$Test~B is from the refit for the one look with these recipes, whose Test~A scores are 90.1\% (Ret.-LoRA), 86.5\% (Cascade-Safe), and 88.4\% (Cascade-Bal); ``--'': not measured. Automation reports \% of dev / OOD traffic above each method's dev-calibrated 95\%-precision threshold \citep{geifman2017selective}. $^\dagger$Offsets fitted on 2k single-format rows. $^\ddagger$, $^*$ as in Table~\ref{tab:master}. $^\S$Merged LoRA drops to 92.4\% OOD precision; Cascade-Bal finds no threshold on seed~0 (0.0\%) and on seeds 1--2 covers 52.1\%/44.7\% dev and 39.5\%/34.6\% OOD at 93.2\%/94.7\% realized OOD precision.}
+\label{tab:master_full}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\resizebox{\textwidth}{!}{\input{tab_cross_full}}
+\caption{\textbf{Extended 8-column cross-architecture and cross-task validation (grafts 3-seed).}}
+\label{tab:cross_full}
+\end{table}
+
+\paragraph{Out-of-sample 3-seed temperature scaling.}
+Fitting 1-parameter temperature scaling on block-12 \textsc{Distill-Graft} on the 50\% calibration conversations of dev ($T\!=\!0.870$, 3s) cuts mean held-out ECE everywhere: dev eval 0.134$\to$0.103, test 0.122$\to$0.088, OOD 0.064$\to$0.055, sealed 0.060$\to$0.050 (95\%-precision automation 20.9$\to$19.7\% dev, 32.6$\to$31.4\% OOD).
+
+% ==============================================================================
+\FloatBarrier
+\section{Residual Cascade: a Two-Block Variant}
+\label{app:cascade}
+\label{sec:cascade}
+
+This two-block circuit is reported here rather than in the main text: on the main checkpoint no operating point improves on \textsc{Distill-Graft} in both test and OOD accuracy, it failed on one of three public checkpoints, and its noise diagnostic is measured in-sample (below).
+
+Instead of forcing one MLP to both classify and gate cleanly, a \emph{Residual Cascade} splits sensing and actuation across blocks $b\!\to\!b\!+\!1$ (Figure~\ref{fig:cascade}; pseudocode in Algorithm~\ref{alg:cascade}).
+Block~$b$ writes the probe's gated class scores into a few residual directions the model hardly uses; block~$b\!+\!1$ reads them, adds a softmax-weighted steering vector, and subtracts the scores.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.99\textwidth}{!}{\input{fig_cascade}}
+\caption{\textbf{Two-block residual cascade ($b\!\to\!b\!+\!1$, 152--168 neurons).} Stage~1 writes gated linear probe logits into block~$b\!+\!1$'s bottom-$(K\!+\!1)$ singular subspace $E$; Stage~2 reads arriving coordinates $z_{b+1} \approx M \mathbf{s}$, emits capped steering in $\operatorname{span}(D_{b+1})$, and approximately cancels $-E^\top \mathbf{s}$.}
+\label{fig:cascade}
+\end{figure}
+
+\textbf{Scratch subspace and empirical transfer.}
+From cached block-$(b\!+\!1)$ inputs $X_{\text{seen}}^{(b+1)} \in \mathbb{R}^{m\times d}$ ($m > d$, full spectrum), we take the $K\!+\!1$ smallest-eigenvalue eigenvectors of $(X_{\text{seen}}^{(b+1)})^\top X_{\text{seen}}^{(b+1)}$ as the orthonormal scratch basis $E \in \mathbb{R}^{(K+1)\times d}$.
+Perturbing block-$b$ outputs along each $e_j$ on 32 held prompts directly measures the $(K\!+\!1)\!\times\!(K\!+\!1)$ cross-block transfer matrix $M_{:,j} = E\,\mathbb{E}[\Delta x_{b+1}]/\delta$, summarized by its mean diagonal gain $M_{\text{diag}} = \frac{1}{K+1}\sum_j M_{jj}$ and mean off-diagonal crosstalk $M_{\text{off}} = \frac{1}{(K+1)K}\sum_{i\ne j}|M_{ij}|$.
+
+\textbf{Stage 1 (Block $b$, $2(K\!+\!1)$ closed-form neurons) and virtual-bias intercept folding.}
+On RMS-normalized inputs $X_b/s_b$, we fit a least-squares virtual bias $w_{\text{bias}}$, a zero-intercept task gate $w_g$, and an $\ell_2$ class probe $W \in \mathbb{R}^{K\times d}$, then rescale all three by $1/s_b$ to operate on raw $x_b$ (so $w_{\text{bias}}^\top x_b \approx 1$).
+On uncentered base checkpoints where zero-intercept probes underfit, any standardized affine probe $A\,\mathrm{diag}(\sigma)^{-1}(x_b - \mu) + \beta$ ($A \in \mathbb{R}^{K\times d}$, $\mu,\sigma \in \mathbb{R}^d$, $\beta \in \mathbb{R}^K$) folds directly into bias-free \texttt{up\_proj} weights at \emph{zero extra neurons} via
+\begin{equation}
+  W_{\text{eff}} = A\,\mathrm{diag}(\sigma)^{-1} + \bigl(\beta - A\,\mathrm{diag}(\sigma)^{-1}\mu\bigr)\,w_{\text{bias}}^\top, \qquad W \leftarrow W_{\text{eff}}.
+  \label{eq:fold}
+\end{equation}
+Shifted gates $g_+ = \alpha_g w_g - (\alpha_g\theta) w_{\text{bias}}$ and $g_- = \alpha_g w_g - (\alpha_g\theta + 1) w_{\text{bias}}$ form the smooth step $\phi(x_b) = \mathrm{SiLU}(g_+^\top x_b) - \mathrm{SiLU}(g_-^\top x_b)$ and emit the scratch vector $\mathbf{s}(x_b) \in \mathbb{R}^{K+1}$:
+\begin{equation}
+  \Delta h_b(x_b) = E^\top \mathbf{s}(x_b), \qquad
+  \mathbf{s}(x_b) = \phi(x_b)\begin{bmatrix}\rho\, W x_b \\ \rho_g\, w_{\text{bias}}^\top x_b\end{bmatrix}.
+  \label{eq:cascade_enc}
+\end{equation}
+
+\textbf{Stage 2 (Block $b\!+\!1$, 128 neurons).}
+Stage~2 reads only the directions $E$ and writes into an orthonormal basis spanning $[D_{b+1}; E]$.
+It is trained on simulated scratch values (real ones plus 30k synthetic ones, passed through the measured transfer $M$) to output zero on Gaussian noise at the observed noise level and otherwise
+\begin{equation}
+  v^\star(x_b) = \alpha\,\tilde{\phi}\, D_{b+1}^\top \mathrm{softmax}(W x_b / \tau) - E^\top \mathbf{s}(x_b),
+  \label{eq:cascade_dec}
+\end{equation}
+where $\tilde{\phi} = \mathrm{clip}((\phi(x_b) - 0.20)/0.80, 0, 1)$ thresholds the gate and $\alpha$ sets the steering dose (Algorithm~\ref{alg:cascade} gives the scaling and noise details).
+We evaluate a conservative operating point, \emph{Cascade-Safe} ($\theta\!=\!2.0$, $\alpha\!=\!1.08$ on Decision-0.8B Airline), and a higher-recall one, \emph{Cascade-Bal} ($\theta\!=\!0.8$, $\alpha\!=\!1.35$).
+
+\input{alg_cascade}
+
+\paragraph{Results on Decision-0.8B (Table~\ref{tab:master_full}).}
+Against block-12 MSE grafting (87.3\% OOD), Cascade-Safe keeps 87.7\% OOD; what the Cascade adds is test accuracy ($+$1.1 for Cascade-Safe; $+$2.9 for Cascade-Bal, at 80.5\% OOD) and lower dev ECE (0.041--0.046 against 0.122--0.130 for block-12 grafts; temperature scaling narrows this, Appendix~\ref{app:secondary}).
+Cascade-Safe pays for it with $2.4\times$ the neurons and a $+$0.355~nat shift in raw-prose NLL (untouched 6.148; $+$0.016/$+$0.029 for block-12/13 \textsc{Distill-Graft}), because Stage-1 gates partly open on non-prompt text.
+On half~B (one look, with the refit; Table~\ref{tab:master_full}) Cascade-Safe scores 87.6\% and Cascade-Bal 89.9\%, against 89.6\% for block-12 \textsc{Distill-Graft} with 64 neurons.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cascade variant (b12$\to$13, 152n, $m\!=\!2{,}000$) & Test (2{,}180) & OOD (708) & Fmt 5 / 6 & Unseen chg (r2w) \\
+\midrule
+\textbf{Cascade-Safe (true bottom-SVD $E$, cancel on)} & \textbf{86.9} & \textbf{87.7} & 74.5 / \textbf{84.9} & \textbf{0.8\% (0.4\%)} \\
+\quad w/o scratch cancellation (\texttt{cancel=False}, s0) & 86.8 & 87.8 & 75.5 / 84.8 & 1.0\% (0.7\%) \\
+\quad w/ random orthonormal $E$$^\star$ & 51.6 & 90.2 & 48.4 / 48.2 & 0.1\% (0.0\%) \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Residual Cascade ablations (Decision-0.8B, 3-seed means unless noted).} $^\star$Random-$E$ keeps real block-13 activations and overrides only $E$.}
+\label{tab:cascade_abl}
+\end{table}
+
+\paragraph{The Cascade depends on the bottom-SVD basis.}
+Replacing only $E$ with a random orthonormal basis on the same block-13 activations removes the test gain (51.6\% mean, the untouched level).
+Stage~2's cancellation term has little effect on accuracy (86.8\% without it, one seed).
+
+\paragraph{When the Cascade transfers.}
+On \texttt{Qwen2.5-1.5B-Instruct}, measured cross-block gain is low ($M_{\text{diag}}\!=\!0.40$) and the Cascade fails (44.2\% test, 56.9\% unrelated-task changes).
+On public \texttt{Qwen3.5-0.8B}, gain is the highest of all settings (16.83), yet the zero-intercept Stage-1 probe reaches only 72.7\% dev and the Cascade (73.1\% test) trails even MSE grafting (76.6\%).
+Folding a standardized affine probe into the bias-free weights (Eq.~\eqref{eq:fold}; $w_{\text{bias}}^\top x_b = 1.001 \pm 0.002$) raises Stage~1 to 86.7\% with no extra neurons and Cascade-Safe to 84.6\% test and 40.0\% OOD, $+$3.6 and $+$6.3 points over \textsc{Distill-Graft}, but it changes 6.4\% of unrelated-task answers against 1.2\%.
+The one setting with low gain is the one where the Cascade failed outright; one case does not establish a rule, and high gain did not prevent the zero-intercept failure on \texttt{Qwen3.5-0.8B}.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Checkpoint / Task & Pair & $M_{\text{diag}}$ & $M_{\text{off}}/M_{\text{diag}}$ & $z_{\text{sig}}/z_{\text{emp}}$ (SNR) & Stage-1 Probe & Gate Open / FPR \\
+\midrule
+Decision-0.8B Air. & b12$\to$13 & 9.06 & 0.0062 & 1.058 / 0.040 (26.5) & 90.0\% & 97.6\% / 0.0\% \\
+Decision-0.8B Fin. & b12$\to$13 & 9.16 & 0.0060 & 0.919 / 0.046 (19.8) & 92.0\% & 96.6\% / 0.3\% \\
+\texttt{Llama-3.2-1B} & b8$\to$9 & 3.06 & 0.0053 & 0.268 / 0.00084 (321) & 85.4\% & 96.8\% / 0.0\% \\
+\texttt{Qwen2.5-1.5B} & b14$\to$15 & \textbf{0.40} & 0.0248 & 0.034 / 0.0040 (\textbf{8.4}) & 72.0\% & 100.0\% / 0.0\% \\
+\texttt{Qwen3.5-0.8B} & b12$\to$13 & 16.83 & 0.0089 & 1.369 / 0.0366 (37.4) & 72.7$\to$\textbf{86.7\%} & 99.3\% / 0.0\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Pre-fit transfer and Stage-1 probe diagnostics in the five Cascade settings.} $z_{\text{sig}}$: RMS of the arriving scratch signal; $z_{\text{emp}}$: RMS of ambient activations along $E$ on the rows $E$ was fitted to, so SNR, their ratio, is optimistic. Within-model \texttt{Qwen2.5-1.5B} depth sweep (2k probe): $b6\!\to\!7$ ($M_{\text{diag}}\!=\!0.65$, SNR 21.3), $b14\!\to\!15$ ($0.40$, SNR 8.0 vs.\ 8.4 on 5k fit), $b20\!\to\!21$ ($0.48$, SNR 4.0).}
+\label{tab:diag}
+\end{table}
+
+\paragraph{The noise level is optimistic.}
+$z_{\text{emp}}$ is read on the rows $E$ was fitted to.
+Cross-validated over rows (five folds, $E$ refitted on the other four fifths), ambient noise along $E$ is 0.336 rather than 0.040 on Decision-0.8B (SNR 3.8 rather than 32 in a refit) and 0.221 rather than 0.037 on public \texttt{Qwen3.5-0.8B}.
+Setting the Stage-2 dead zone from the cross-validated figure lowered Cascade-Safe from 86.5\% to 74.5\% on dev and raised OOD from 87.2\% to 90.1\% (3 seeds, dev splits only), so the Cascade reported here depends on the in-sample noise level.
+
+\end{document}
